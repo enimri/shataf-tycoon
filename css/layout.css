@@ -1,0 +1,136 @@
+/* ============================================================
+   Full-screen game layout (pairs with js/layout.js)
+   ============================================================ */
+:root{--hudH:58px;--dockH:62px;--spW:min(560px,46vw);--gap:10px}
+
+body.fs{overflow:hidden;height:100vh}
+body.fs .stage{position:fixed;inset:0;max-width:none;margin:0;padding:0;z-index:0}
+body.fs #world{position:absolute;inset:0;height:auto;min-height:0;border-radius:0;border:none}
+body.fs main{display:none}
+
+/* ---------- HUD bar ---------- */
+body.fs header{position:fixed;top:0;left:0;right:0;z-index:40;padding:6px 12px;gap:6px;
+  background:linear-gradient(180deg,rgba(37,64,122,.94),rgba(22,42,82,.88));backdrop-filter:blur(6px)}
+body.fs header .stat{padding:3px 10px}
+
+/* ---------- event chips: column down the left edge ---------- */
+#alerts{position:fixed;top:calc(var(--hudH) + var(--gap));inset-inline-start:var(--gap);z-index:15;
+  display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:260px;
+  max-height:calc(100vh - var(--hudH) - var(--dockH) - 60px);overflow:auto;scrollbar-width:none;transition:opacity .2s}
+#alerts::-webkit-scrollbar{display:none}
+#alerts>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#alerts>div:empty{display:none}
+#alerts>div>*{box-shadow:0 3px 10px rgba(0,0,0,.35)}
+
+/* ---------- floating bits inside the world ---------- */
+body.fs #camBtns{top:calc(var(--hudH) + var(--gap));inset-inline-end:12px;max-width:60vw;transition:inset-inline-end .28s}
+body.fs #help{bottom:calc(var(--dockH) + 22px);inset-inline-start:var(--gap)}
+body.fs #radioTicker{bottom:calc(var(--dockH) + 52px)}
+body.fs #haggleBox{top:calc(var(--hudH) + 54px);inset-inline-start:50%;transform:translateX(-50%);max-width:min(430px,60vw)}
+[dir=rtl] body.fs #haggleBox{transform:translateX(50%)}
+body.fs #toasts{top:calc(var(--hudH) + 56px);transition:inset-inline-end .28s}
+body.fs #tutBox{bottom:calc(var(--dockH) + 22px)}
+body.fs.panelOpen #camBtns,body.fs.panelOpen #toasts{inset-inline-end:calc(var(--spW) + 2 * var(--gap) + 8px)}
+body.fs.panelOpen #tutBox{inset-inline-end:calc(var(--spW) + 2 * var(--gap) + 8px)}
+
+/* ---------- bottom dock ---------- */
+#dock{position:fixed;bottom:var(--gap);left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;
+  max-width:calc(100vw - 2 * var(--gap));padding:6px 8px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(37,64,122,.96),rgba(22,42,82,.96));border:2px solid #3a5a95;
+  box-shadow:0 5px 0 rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15)}
+body.fs #tabs{display:flex;flex-wrap:nowrap;gap:4px;margin:0;padding:2px 0 4px;border:none;overflow-x:auto;scrollbar-width:none;min-width:0}
+body.fs #tabs::-webkit-scrollbar{display:none}
+body.fs #tabs button,#ledgerBtn{flex:none;position:relative;width:46px;height:46px;padding:0!important;display:flex;align-items:center;justify-content:center;border-radius:13px;font-size:13px}
+#dock .ti{font-size:23px;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+#dock .tl{display:none}
+body.fs #tabs button .badge{position:absolute;top:-3px;inset-inline-end:-3px;margin:0;min-width:18px;height:18px;padding:0 5px;font-size:11px;line-height:18px;border-radius:9px}
+#dock .dockSep{width:2px;align-self:stretch;margin:4px 2px;background:rgba(255,255,255,.18);border-radius:2px}
+#ledgerBtn{border:none;cursor:pointer;background:linear-gradient(180deg,#3d5c9c,#2a4479);border-bottom:4px solid #1a2d55;color:#fff}
+body.ledgerOpen #ledgerBtn{background:linear-gradient(180deg,#ffe082,#ffc83d);border-bottom-color:#b8860b}
+#ledgerBtn:active{transform:translateY(2px);border-bottom-width:2px}
+
+#dockTip{position:fixed;z-index:45;pointer-events:none;padding:4px 10px;border-radius:9px;font-size:13px;font-weight:700;white-space:nowrap;
+  color:#fff;background:#0d1a33;border:2px solid #ffc83d;box-shadow:0 4px 12px rgba(0,0,0,.45);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#dockTip.on{opacity:1;transform:none}
+
+/* ---------- side panel (tab content) ---------- */
+#sidePanel{position:fixed;top:calc(var(--hudH) + var(--gap));bottom:calc(var(--dockH) + 2 * var(--gap) + 6px);inset-inline-end:var(--gap);
+  width:var(--spW);z-index:25;display:flex;flex-direction:column;padding:0!important;overflow:hidden;
+  transform:translateX(calc(100% + 30px));opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
+[dir=rtl] #sidePanel{transform:translateX(calc(-100% - 30px))}
+body.panelOpen #sidePanel{transform:none;opacity:1;pointer-events:auto}
+.spHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;border-bottom:2px solid rgba(255,200,61,.35);flex:none}
+.spHead h2{margin:0!important;font-size:19px!important}
+.spClose{flex:none;width:34px;height:34px;border-radius:10px;border:none;cursor:pointer;font-size:16px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#e05252,#b02a2a);border-bottom:3px solid #6e1414}
+.spClose:active{transform:translateY(2px);border-bottom-width:1px}
+#sidePanel #tabBody{flex:1;min-height:0;overflow:auto;padding:12px 14px 16px}
+#sidePanel .cols2{grid-template-columns:1fr}
+
+/* ---------- accounts & log drawer ---------- */
+#ledger{position:fixed;top:calc(var(--hudH) + var(--gap));bottom:calc(var(--dockH) + 2 * var(--gap) + 6px);inset-inline-start:var(--gap);
+  width:min(360px,80vw);z-index:26;overflow:auto;
+  transform:translateX(calc(-100% - 30px));opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
+[dir=rtl] #ledger{transform:translateX(calc(100% + 30px))}
+body.ledgerOpen #ledger{transform:none;opacity:1;pointer-events:auto}
+#ledger>.spClose{float:inline-end;margin:0 0 6px 8px}
+#ledger .log{max-height:none}
+body.ledgerOpen #alerts{opacity:0;pointer-events:none}
+
+/* ---------- special camera modes hide the game UI ---------- */
+body.photo #dock,body.photo #alerts,body.photo #sidePanel,body.photo #ledger,body.photo #dockTip,
+body.replaying #dock,body.replaying #sidePanel,body.replaying #ledger,
+body.walking #dock,body.walking #sidePanel,body.walking #ledger,
+body.driving #dock,body.driving #sidePanel,body.driving #ledger{display:none!important}
+
+/* ---------- phones ---------- */
+@media(max-width:700px){
+  :root{--gap:6px;--spW:100vw}
+  body.fs header{position:fixed;padding:4px 6px;gap:4px}
+  body.fs header h1{display:none}
+  #alerts{flex-direction:row;max-width:calc(100vw - 12px);max-height:none;overflow-x:auto}
+  #alerts>div{flex-direction:row;flex-wrap:nowrap}
+  #alerts>div>*{flex:none}
+  #dock{left:var(--gap);right:var(--gap);transform:none;max-width:none;padding:5px 6px;border-radius:16px}
+  body.fs #tabs button,#ledgerBtn{width:42px;height:42px}
+  #dock .ti{font-size:21px}
+  #sidePanel,#ledger{top:auto;left:var(--gap);right:var(--gap);width:auto;height:62vh;bottom:calc(var(--dockH) + 2 * var(--gap));
+    transform:translateY(calc(100% + 40px));border-radius:18px 18px 12px 12px}
+  [dir=rtl] #sidePanel,[dir=rtl] #ledger{transform:translateY(calc(100% + 40px))}
+  body.panelOpen #sidePanel,body.ledgerOpen #ledger{transform:none}
+  body.fs.panelOpen #camBtns,body.fs.panelOpen #toasts,body.fs.panelOpen #tutBox{inset-inline-end:var(--gap)}
+  body.fs #camBtns{max-width:calc(100vw - 12px)}
+  body.fs #toasts{top:auto;bottom:calc(var(--dockH) + 20px)}
+  body.fs.panelOpen #toasts{bottom:calc(var(--dockH) + 62vh + 20px)}
+}
+
+/* ---------- camera buttons: icon only ---------- */
+body.fs #camBtns{gap:5px}
+body.fs #camBtns button{width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center}
+body.fs #camBtns .ti{font-size:19px;line-height:1}
+body.fs #camBtns .tl{display:none}
+
+/* ---------- keep the HUD on one row on smaller desktops ---------- */
+@media(max-width:1280px) and (min-width:701px){
+  body.fs header h1 #titleTxt{display:none}
+  body.fs header{gap:5px;padding:5px 8px}
+  body.fs header .stat{padding:3px 8px;font-size:13px}
+  body.fs header .hbtns button{padding:5px 7px}
+}
+@media(max-width:1280px) and (min-width:701px){
+  body.fs header .hbtns{gap:3px}
+  body.fs header .hbtns button{padding:4px 6px;font-size:12px}
+  body.fs header .stat{font-size:12.5px}
+}
+
+/* ---------- phones: compact HUD, camera buttons under the alerts ---------- */
+@media(max-width:700px){
+  body.fs header .spacer{display:none}
+  body.fs header .hbtns{flex-wrap:nowrap}
+  body.fs #toggles{width:100%;overflow-x:auto;scrollbar-width:none}
+  body.fs #toggles::-webkit-scrollbar{display:none}
+  body.fs #toggles button,body.fs #speed button{flex:none;height:32px;padding:3px 8px!important;font-size:12px!important}
+  body.fs #camBtns{top:calc(var(--hudH) + var(--gap) + 40px);gap:4px}
+  body.fs #camBtns button{width:34px;height:34px}
+  body.fs #camBtns .ti{font-size:16px}
+}
