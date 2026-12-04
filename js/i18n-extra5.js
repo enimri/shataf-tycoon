@@ -1,0 +1,111 @@
+'use strict';
+// Strings for extra systems 5 — [English, Arabic]
+Object.assign(STR, {
+  tab_ventures: ['Ventures', 'المشاريع الكبرى'], phone: ['Phone', 'الجوال'], cash: ['Cash', 'الكاش'], score: ['Score', 'النتيجة'], budget: ['budget', 'الميزانية'], pays: ['pays', 'بيدفع'],
+  build_for: ['Build {p}', 'ابنِ {p}'], board: ['Board of directors', 'مجلس الإدارة'], drought: ['Drought', 'جفاف'], fakes: ['Fakes!', 'تقليد!'],
+  // 1. recalls
+  recall_title: ['Faulty batch of {p}!', 'دفعة {p} فيها عيب!'], recall_d: ['Quality control found {n} faulty units already sold. Recall them or keep quiet?', 'فحص الجودة لقى {n} قطعة معيوبة انباعت. بترجعها ولا بتسكت؟'],
+  recall_do: ['Recall ({p})', 'استرجاع ({p})'], recall_hide: ['Keep quiet', 'اسكت'], log_recall_found: ['A faulty batch of {p} was found!', 'انلقت دفعة {p} معيوبة!'],
+  log_recall: ['Recalled {n} {p} for {c}. Customers respect your honesty.', 'رجّعت {n} {p} بـ {c}. الزباين احترموا صدقك.'], log_recall_scandal: ['SCANDAL: the faulty batch you hid is all over the news! −$2,000', 'فضيحة: الدفعة المعيوبة اللي خبيتها بكل الأخبار! −2,000$'],
+  // 2. IPO
+  ipo5: ['Shareholders', 'المساهمين'], ipo5_d: ['List your company (same listing as the Stocks tab). Every 10 days shareholders set a profit target: hit it and the share price jumps, miss it and you face an angry meeting.', 'اطرح شركتك بالبورصة (نفس طرح تبويب الأسهم). كل 10 أيام المساهمين بحطوا هدف أرباح: إذا حققته السهم بيطلع، وإذا لا بتواجه اجتماع غاضب.'],
+  ipo_lock: ['Needs {p} total earned', 'بدها {p} أرباح كلية'],
+  share_price: ['Share price', 'سعر السهم'], quarter_profit: ['Quarter profit', 'ربح الربع'], next_meeting: ['Next meeting', 'الاجتماع الجاي'],
+  sh_angry: ['Shareholders are unhappy!', 'المساهمين مش مبسوطين!'], sh_angry_d: ['Profit {p} missed the target of {t}. What will you do?', 'الربح {p} ما وصل الهدف {t}. شو رح تعمل؟'],
+  sh_cut: ['Cut costs (lower wages)', 'قلّل المصاريف (رواتب أقل)'], sh_expand: ['Expand marketing {p}', 'توسّع بالتسويق {p}'], sh_ignore: ['Ignore them', 'طنّشهم'],
+  bd_hit: ['Great quarter! Profit {p} beat the target {t}. Share price up!', 'ربع ممتاز! الربح {p} تخطى الهدف {t}. السهم طلع!'], bd_miss: ['Quarter profit {p} missed the target {t}. We need to talk.', 'ربح الربع {p} ما وصل الهدف {t}. لازم نحكي.'],
+  // 3. renovations
+  renovations: ['Bathroom renovations', 'تجديد الحمامات'], reno_d: ['Clients pay you to design a whole bathroom. Must have toilet, sink & shataf; shataf next to the toilet; tiles in their style; stay on budget.', 'زباين بدفعولك تصمم حمام كامل. لازم مرحاض ومغسلة وشطاف؛ الشطاف جنب المرحاض؛ البلاط حسب ذوقهم؛ وضمن الميزانية.'],
+  no_reno: ['No renovation requests right now.', 'ما في طلبات تجديد هلأ.'], design_it: ['Design', 'صمّم'], reno_title: ['{c}\'s bathroom', 'حمام {c}'], reno_wants: ['Wants a {s} style · budget {b}', 'بده ستايل {s} · الميزانية {b}'],
+  rs_modern: ['Modern', 'عصري'], rs_classic: ['Classic', 'كلاسيكي'], rs_luxury: ['Luxury', 'فخم'],
+  ri_toilet: ['Toilet', 'مرحاض'], ri_sink: ['Sink', 'مغسلة'], ri_shataf: ['Shataf', 'شطاف'], ri_shower: ['Shower', 'دوش'], ri_mirror: ['Mirror', 'مراية'], ri_plant: ['Plant', 'نبتة'], ri_cabinet: ['Cabinet', 'خزانة'],
+  erase: ['Erase', 'امسح'], hand_over: ['Hand over the bathroom', 'سلّم الحمام'], reno_done: ['Bathroom finished!', 'الحمام خلص!'],
+  reno_result: ['Score {s}/100 · client paid {p} · parts cost {c}', 'النتيجة {s}/100 · الزبون دفع {p} · القطع كلفت {c}'], log_reno: ['Renovation for {c}: {s}/100, paid {p}', 'تجديد لـ {c}: {s}/100، دفع {p}'],
+  rn_need_toilet: ['needs a toilet', 'بده مرحاض'], rn_need_sink: ['needs a sink', 'بده مغسلة'], rn_need_shataf: ['needs a shataf!', 'بده شطاف!'], rn_far: ['shataf should be next to the toilet', 'الشطاف لازم يكون جنب المرحاض'],
+  rn_style: ['tiles don\'t match the client\'s style', 'البلاط مش على ذوق الزبون'], rn_crowded: ['too crowded', 'مزحوم كثير'], rn_budget: ['over budget!', 'فوق الميزانية!'], rn_no_shataf: ['No shataf in stock to install!', 'ما في شطاف بالمحل لتركيبه!'],
+  // 4. academy
+  academy: ['Plumbing academy', 'أكاديمية السباكة'], academy_d: ['Train young plumbers. Graduates recommend you: more customers and $12/day referrals each.', 'درّب سباكين شباب. الخريجين بنصحوا فيك: زباين أكثر و12$/يوم إحالات لكل واحد.'],
+  grads: ['Graduates', 'الخريجين'], students: ['Students', 'الطلاب'], grad_day: ['graduates day {d}', 'بتخرج يوم {d}'], enroll: ['Enroll a student {p}', 'سجّل طالب {p}'],
+  log_academy: ['The plumbing academy opened!', 'أكاديمية السباكة افتتحت!'], ac_grad: ['{n} new plumber(s) graduated today! 🎓', '{n} سباك جديد تخرج اليوم! 🎓'],
+  // 5. hammam
+  hammam: ['Hammam (bathhouse)', 'حمّام سوق'], hammam_d: ['A traditional bathhouse across the street. Busier in winter, uses your shatafs, costs water.', 'حمّام تقليدي مقابل المحل. أزحم بالشتا، بستعمل شطافاتك، وبكلف مي.'],
+  ticket: ['Ticket', 'التذكرة'], hammam_y: ['Yesterday: {v} visitors, net {p}', 'مبارح: {v} زائر، صافي {p}'], hammam_tot: ['{n} visitors total', '{n} زائر بالمجموع'],
+  hammam_sign: ['HAMMAM · حمّام', 'حمّام · HAMMAM'], hammam_soon: ['LAND FOR SALE', 'أرض للبيع'], log_hammam: ['Your hammam is open!', 'حمّامك افتتح!'],
+  // 6. rival bosses
+  tt_0: ['Enjoy your little shop while it lasts. 😏', 'استمتع بمحلك الصغير طول ما هو موجود. 😏'], tt_1: ['My shatafs spray stronger than yours!', 'شطافاتي برشوا أقوى من شطافاتك!'],
+  tt_2: ['I heard your customers are coming to me now.', 'سمعت إنه زباينك صاروا يجوني.'], tt_3: ['Nice prices… for a museum. 😂', 'أسعار حلوة… لمتحف. 😂'],
+  tt_4: ['See you at the trade fair. Bring tissues.', 'بشوفك بالمعرض. جيب محارم.'], tt_5: ['One day I\'ll buy your shop and turn it into a parking lot.', 'يوم من الأيام رح أشتري محلك وأعمله موقف سيارات.'],
+  sb_fake: ['Oops, 30 one-star reviews appeared on your page… what a coincidence. 😇', 'أوبس، 30 تقييم نجمة وحدة طلعوا على صفحتك… صدفة. 😇'], sb_poach: ['{n} works for me now. I pay better. 💸', '{n} صار يشتغل عندي. أنا بدفع أكثر. 💸'],
+  sb_poach_fail: ['I tried to hire your workers. They said they\'re happy. Ugh.', 'حاولت أوظف عمالك. قالوا مبسوطين. أف.'], sb_leak: ['Thanks for your price list! I just undercut you. 📉', 'شكراً على قائمة أسعارك! نزّلت تحتك. 📉'],
+  report: ['Report', 'بلّغ'], reported: ['reported — reviews removed', 'تم التبليغ — انحذفت التقييمات'],
+  // 7. counterfeits
+  fake_title: ['Counterfeit shatafs with YOUR logo!', 'شطافات مقلدة عليها شعارك!'], fake_d: ['Fakes are hurting your brand (−6% customers). Investigate one place per day ($50), then call the police.', 'التقليد بضر اسمك (−6% زباين). حقق بمكان واحد باليوم (50$)، بعدين اتصل بالشرطة.'],
+  fp_souq: ['Souq', 'السوق'], fp_mall: ['Mall', 'المول'], fp_airport: ['Airport', 'المطار'], fp_port: ['Port', 'الميناء'],
+  fk_clue_0: ['🕵️ Rumour: the fakes are sold where it smells of spices… or perfume… or jet fuel…', '🕵️ إشاعة: التقليد بنباع مكان ريحته بهارات… أو عطور… أو وقود طيارات…'],
+  fk_clue_1: ['🧾 Clue 1 found! A receipt points to the next stop of the supply chain.', '🧾 لقيت الدليل 1! فاتورة بتدل على المحطة الجاية.'], fk_clue_2: ['📦 Clue 2 found! A box label shows where they are stored.', '📦 لقيت الدليل 2! ملصق صندوق بورجي وين بخزنوها.'],
+  fk_clue_3: ['🎯 You know everything! Call the police now.', '🎯 صرت عارف كل إشي! اتصل بالشرطة هلأ.'], fk_found_1: ['Found clue 1!', 'لقيت الدليل 1!'], fk_found_2: ['Found clue 2!', 'لقيت الدليل 2!'], fk_found_3: ['Found the warehouse!', 'لقيت المستودع!'],
+  fk_nothing: ['Nothing suspicious at the {p} today.', 'ما في إشي مشبوه بـ{p} اليوم.'], fk_progress: ['Clues: {n}/3', 'الأدلة: {n}/3'], fk_tomorrow: ['investigate again tomorrow', 'حقق مرة ثانية بكرة'],
+  call_police: ['Call the police', 'اتصل بالشرطة'], log_fake: ['Counterfeit shatafs with your logo are being sold in the city!', 'شطافات مقلدة عليها شعارك بتنباع بالمدينة!'],
+  log_fake_caught: ['Police raided the counterfeit warehouse! +$2,000 reward.', 'الشرطة داهمت مستودع التقليد! +2,000$ مكافأة.'], log_police_early: ['Not enough evidence — the police found nothing and the gang got careful.', 'ما في أدلة كفاية — الشرطة ما لقت إشي والعصابة انتبهت.'],
+  log_fake_gone: ['The counterfeiters moved on, but your brand took a hit.', 'المقلدين راحوا، بس اسمك تضرر.'],
+  // 8. drought
+  lowflow: ['Low-flow shatafs', 'شطافات موفرة للمي'], lowflow_d: ['During a drought, low-flow models sell 25% better and others 15% worse. Retool once per product.', 'وقت الجفاف، الموديلات الموفرة بتنباع أحسن 25% والباقي أسوأ 15%. عدّل خط الإنتاج مرة لكل منتج.'],
+  retool: ['Retool {p}', 'عدّل {p}'], lowflow_on: ['low-flow', 'موفّر'], drought_on: ['Drought: {d} days left', 'جفاف: باقي {d} أيام'],
+  log_drought: ['Drought! Water is rationed — low-flow shatafs are in demand.', 'جفاف! المي مقننة — الشطافات الموفرة مطلوبة.'], log_lowflow: ['{p} line now makes low-flow models.', 'خط {p} صار يعمل موديلات موفرة.'], water_ration: ['WATER', 'مي'],
+  // 9. phone
+  app_msgs: ['Messages', 'الرسائل'], app_news: ['News', 'الأخبار'], app_call: ['Calls', 'المكالمات'], app_bank: ['Bank', 'البنك'], app_gallery: ['Gallery', 'الصور'], app_life: ['Life', 'حياتي'], app_style: ['Style', 'الستايل'],
+  no_msgs: ['No messages.', 'ما في رسائل.'], no_news: ['No news yet.', 'ما في أخبار بعد.'], no_photos: ['No photos yet — take some in photo mode!', 'ما في صور — صوّر بوضع التصوير!'], open_bank: ['Open bank', 'افتح البنك'],
+  // 10. life
+  lf_house: ['House', 'بيت'], lf_house_d: ['A home of your own (+rep, $20/day)', 'بيت إلك (+سمعة، 20$/يوم)'], lf_car: ['Car', 'سيارة'], lf_car_d: ['+25% drive-delivery bonus', '+25% مكافأة التوصيل بنفسك'],
+  lf_married: ['Wedding', 'العرس'], lf_married_d: ['Needs a house. +2% sales charm, kids may come', 'بده بيت. +2% جاذبية، وممكن يجوا أولاد'],
+  kids: ['Kids', 'الأولاد'], no_kids_yet: ['none yet', 'لسا ما في'], kids_need_marry: ['get married first', 'تزوج أول'], kids_heirs: ['Your kids become your heirs when you retire (+1% customers each).', 'أولادك بصيروا ورثتك لما تتقاعد (+1% زباين لكل واحد).'],
+  log_life_house: ['You bought a house!', 'اشتريت بيت!'], log_life_car: ['You bought a car!', 'اشتريت سيارة!'], log_life_married: ['You got married! Mabrouk! 💍', 'تزوجت! مبروك! 💍'],
+  fm_wedding: ['What a wedding! The whole street danced. ❤️', 'شو هالعرس! كل الشارع رقص. ❤️'], fm_baby: ['Welcome to the world, little {n}! 👶', 'أهلاً بالدنيا يا {n} الصغير! 👶'],
+  log_baby: ['A baby is born: {n}!', 'انولد طفل: {n}!'], log_kid_heir: ['Your child {n} takes over the family business!', 'ابنك {n} استلم شغل العيلة!'], your_home: ['HOME', 'البيت'],
+  // 11. style
+  style_d: ['Unlock looks with achievements (you have {n}).', 'افتح ستايلات بالإنجازات (عندك {n}).'], st_outfit: ['Outfit', 'اللبس'], st_hat: ['Hat', 'الطاقية'], st_paint: ['Van paint', 'لون الفان'],
+  lk_classic: ['Apron', 'مريول'], lk_suit: ['Suit', 'بدلة'], lk_thobe: ['Thobe', 'ثوب'], lk_chef: ['Chef', 'شيف'], lk_gold: ['Golden', 'ذهبي'],
+  lk_none: ['None', 'بلا'], lk_cap: ['Cap', 'كاب'], lk_tarboush: ['Tarboush', 'طربوش'], lk_crown: ['Crown', 'تاج'], lk_std: ['Standard', 'عادي'], lk_red: ['Flames red', 'أحمر ناري'], lk_green: ['Green', 'أخضر'],
+  // 12. TV & news
+  tv_ad_0: ['Shataf Tycoon — the cleanest deal in town!', 'شطاف تايكون — أنظف صفقة بالبلد!'], tv_ad_1: ['New models every season. Visit us today!', 'موديلات جديدة كل موسم. زورونا اليوم!'], tv_ad_2: ['Free hose with every smile 😁', 'خرطوم ببلاش مع كل ابتسامة 😁'],
+  tv_trend: ['This week everyone wants {c} shatafs!', 'هالأسبوع الكل بده شطافات {c}!'],
+  nw_recall_honest: ['Shataf Tycoon recalls faulty {p} — "honesty first"', 'شطاف تايكون تسترجع {p} المعيوبة — "الصدق أولاً"'], nw_recall_scandal: ['Cover-up! Faulty shatafs sold knowingly', 'تستّر! شطافات معيوبة انباعت عن قصد'],
+  nw_ipo: ['Shataf Tycoon rings the stock exchange bell!', 'شطاف تايكون تقرع جرس البورصة!'], nw_quarter_hit: ['Shataf shares soar after strong quarter', 'أسهم الشطاف ترتفع بعد ربع قوي'], nw_quarter_miss: ['Shataf shares slip on weak profits', 'أسهم الشطاف تنزل بسبب أرباح ضعيفة'],
+  nw_academy: ['New plumbing academy opens downtown', 'أكاديمية سباكة جديدة تفتح بالبلد'], nw_hammam: ['Historic-style hammam opens on Main Street', 'حمّام على الطراز القديم يفتح بالشارع الرئيسي'],
+  nw_fake_reviews: ['Mystery wave of 1-star reviews hits local shop', 'موجة غامضة من تقييمات النجمة الوحدة تضرب محل محلي'], nw_fake: ['Police warn of counterfeit bathroom products', 'الشرطة تحذر من أدوات صحية مقلدة'],
+  nw_fake_caught: ['Counterfeit gang busted thanks to local shop owner', 'القبض على عصابة تقليد بفضل صاحب محل'], nw_drought: ['Drought: city rations water', 'جفاف: المدينة تقنن المي'],
+  nw_wedding: ['Shataf King gets married — the whole street celebrates', 'ملك الشطافات يتزوج — والشارع كله يحتفل'], nw_restroom: ['Public restroom #{n} opens, funded by Shataf Tycoon', 'افتتاح حمام عام رقم {n} بتمويل شطاف تايكون'],
+  nw_drones: ['Delivery drones spotted over Main Street!', 'طائرات توصيل فوق الشارع الرئيسي!'], nw_robot: ['Robot cashier amazes shoppers', 'كاشير روبوت يدهش الزباين'], nw_launch: ['SHATAF-1 launches into space! 🚀', 'شطاف-1 ينطلق للفضاء! 🚀'],
+  nw_record: ['Record day: Shataf Tycoon profits {p}', 'يوم قياسي: شطاف تايكون تربح {p}'],
+  nw_gen_0: ['Day {d}: traffic jam on Main Street, again', 'اليوم {d}: أزمة سير بالشارع الرئيسي، كالعادة'], nw_gen_1: ['Local falafel voted best in town', 'فلافل الحارة الأفضل بالمدينة'], nw_gen_2: ['Experts: "a good shataf saves 20 litres a week"', 'خبراء: "الشطاف المنيح بوفر 20 لتر بالأسبوع"'],
+  nw_gen_3: ['City plans new park near the souq', 'البلدية بتخطط لحديقة جديدة جنب السوق'], nw_gen_4: ['Weather: perfect day for shopping', 'الطقس: يوم مثالي للتسوق'], nw_gen_5: ['Survey: 9 out of 10 homes want a better shataf', 'استطلاع: 9 من 10 بيوت بدهم شطاف أحسن'],
+  // 13-15
+  restrooms: ['Public restrooms', 'حمامات عامة'], restrooms_d: ['Build clean public restrooms around the city: +2% customers and reputation each ($10/day).', 'ابني حمامات عامة نظيفة بالمدينة: +2% زباين وسمعة لكل واحد (10$/يوم).'], log_restroom: ['A public restroom opened with your name on it.', 'حمام عام افتتح باسمك.'],
+  tech: ['Technology', 'التكنولوجيا'], drones: ['Delivery drones', 'طائرات توصيل'], drones_d: ['app deliveries 2× faster; grounded in rain & sandstorms ($25/day)', 'توصيل التطبيق أسرع مرتين؛ بتوقف بالمطر والعواصف ($25/يوم)'],
+  flying: ['flying', 'طايرة'], grounded: ['grounded', 'واقفة'], robot_store: ['Robot store', 'محل روبوت'], robot_d: ['robot cashier, auto-restock, self-checkout (+50% patience)', 'كاشير روبوت، تعبئة تلقائية، دفع ذاتي (+50% صبر)'],
+  // 17. space
+  space: ['Space programme', 'برنامج الفضاء'], space_d: ['A space agency wants a zero-gravity shataf. Finish all stages and launch for a {p} contract!', 'وكالة فضاء بدها شطاف لانعدام الجاذبية. خلّص كل المراحل وأطلق الصاروخ مقابل عقد {p}!'],
+  sp_0: ['Zero-G nozzle', 'رأس انعدام الجاذبية'], sp_1: ['Vacuum seal', 'عزل الفراغ'], sp_2: ['Astronaut test', 'تجربة رائد فضاء'], sp_3: ['Launch', 'الإطلاق'],
+  sp_busy: ['in progress until day {d}', 'شغّالين لحد يوم {d}'], launch5: ['LAUNCH', 'إطلاق'], launching: ['Launching…', 'عم ينطلق…'], launched: ['In orbit!', 'بالمدار!'],
+  space_plaque: ['SHATAF-1 · FIRST SHATAF IN SPACE', 'شطاف-1 · أول شطاف بالفضاء'], space_prog: ['SHATAF SPACE PROGRAMME', 'برنامج شطاف الفضائي'],
+  log_launch: ['SHATAF-1 reached orbit! The space contract pays $60,000!', 'شطاف-1 وصل المدار! عقد الفضاء دفع 60,000$!'],
+  // 19. calls
+  no_call: ['No calls right now.', 'ما في مكالمات هلأ.'], calls_stat: ['Handled well: {a} · badly: {b}', 'منيحة: {a} · سيئة: {b}'], hang_up: ['Hang up', 'سكّر'], call_good: ['Nicely handled! 👍', 'تعامل ممتاز! 👍'], call_bad: ['Hmm… that didn\'t go well.', 'ممم… ما مشيت منيح.'],
+  call_angry_who: ['Angry customer', 'زبون معصب'], call_angry_q: ['YOUR SHATAF SPRAYED MY WHOLE BATHROOM! WHO WILL CLEAN THIS?!', 'الشطاف تبعك رش الحمام كله! مين بدو ينظف؟!'],
+  call_angry_a: ['Did you even read the manual?', 'قريت الكتالوج أصلاً؟'], call_angry_b: ['So sorry! A plumber is coming free today.', 'آسفين جداً! سبّاك جايك اليوم ببلاش.'], call_angry_c: ['Have you tried turning it off and on?', 'جربت تسكره وتفتحه؟'],
+  call_confused_who: ['Confused grandpa', 'جدّو محتار'], call_confused_q: ['Ya ibni, which way does the water come out?', 'يا ابني، من وين بتطلع المي؟'],
+  call_confused_a: ['Let me explain step by step, uncle.', 'خليني أشرحلك خطوة خطوة يا عمي.'], call_confused_b: ['It\'s obvious, just press it.', 'واضحة، بس اكبس.'], call_confused_c: ['Ask your grandkids.', 'اسأل أحفادك.'],
+  call_funny_who: ['Creative customer', 'زبون مبدع'], call_funny_q: ['Can I use your shataf to water my garden? It\'s really strong!', 'بقدر أسقي الجنينة بالشطاف تبعكم؟ قوي كثير!'],
+  call_funny_a: ['No.', 'لا.'], call_funny_b: ['That voids your warranty.', 'هيك بتروح الكفالة.'], call_funny_c: ['Ha! Try our garden hose instead 😄', 'هههه! جرّب خرطوم الجنينة تبعنا 😄'],
+  call_prank_who: ['Unknown number', 'رقم غريب'], call_prank_q: ['…(heavy breathing)… is your shataf running? Then go catch it! 😂', '…(تنفس)… الشطاف عندك شغّال؟ روح الحقه! 😂'],
+  call_prank_a: ['Very funny. *click*', 'ظريف كثير. *تك*'], call_prank_b: ['Haha, good one! Have a nice day.', 'هههه، حلوة! نهارك سعيد.'], call_prank_c: ['I\'m reporting this number!', 'رح أبلغ عن الرقم!'],
+  call_bulk_who: ['Hotel manager', 'مدير فندق'], call_bulk_q: ['I need 5 shatafs delivered today, full price. Can you do it?', 'بدي 5 شطافات اليوم بسعرها الكامل. بتقدر؟'],
+  call_bulk_a: ['Absolutely, sending them now!', 'أكيد، باعتهم هلأ!'], call_bulk_b: ['Maybe next week.', 'يمكن الأسبوع الجاي.'], call_bulk_c: ['Only if you pay double.', 'بس إذا بتدفع الضعف.'],
+  call_wrong_who: ['Hungry caller', 'متصل جوعان'], call_wrong_q: ['Hi, one large pizza with extra cheese please.', 'مرحبا، بدي بيتزا كبيرة مع جبنة زيادة.'],
+  call_wrong_a: ['We don\'t do pizza!', 'ما عنا بيتزا!'], call_wrong_b: ['*hangs up*', '*بسكّر*'], call_wrong_c: ['Wrong number, but try the falafel shop next door! 😊', 'الرقم غلط، بس جرّب محل الفلافل جنبنا! 😊'],
+  // 16. city sounds
+  set_city: ['City sounds', 'أصوات المدينة'], set_city_d: ['horns, vendors, kids, birds, crickets, wind', 'زوامير، بياعين، أولاد، عصافير، صراصير، ريح'],
+  // 20. weekly
+  weekly: ['Weekly event', 'تحدي الأسبوع'], wk_d: ['A new challenge every real-life week. Your best weeks go on the trophy shelf.', 'تحدي جديد كل أسبوع حقيقي. أحسن أسابيعك بتنحط على رف الكؤوس.'], wk_none: ['No finished weeks yet.', 'لسا ما خلص ولا أسبوع.'],
+  wk_sales: ['Most shatafs sold', 'أكثر شطافات مبيعة'], wk_revenue: ['Highest store revenue', 'أعلى إيراد للمحل'], wk_nolost: ['Sales minus lost customers ×3', 'المبيعات ناقص الزباين الضايعين ×3'], wk_repairs: ['Most repairs', 'أكثر تصليحات'],
+});

@@ -1,0 +1,202 @@
+/* =====================================================================
+   GAME SKIN — dark glossy "mobile tycoon" look laid over the base styles.
+   Only visuals: no layout or logic changes. Remove the <link> to go back.
+   ===================================================================== */
+:root{
+  --bg:#0d1830;--panel:#172a4a;--ink:#eef3ff;--muted:#93a6c6;--line:rgba(140,175,230,.16);
+  --blue:#3b8cff;--green:#2ecc71;--red:#ff5a4f;--gold:#ffc83d;
+  --gfont:"Baloo Bhaijaan 2","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;
+}
+body{
+  font-family:var(--gfont);color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 15% -10%,rgba(80,140,255,.25),transparent 60%),
+    radial-gradient(900px 500px at 100% 20%,rgba(170,90,255,.18),transparent 60%),
+    radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/22px 22px,
+    linear-gradient(180deg,#0f1d3a,#0a1426 70%);
+  background-attachment:fixed;
+}
+button{font-family:var(--gfont)}
+
+/* ---------- HUD header ---------- */
+header{
+  background:linear-gradient(180deg,#25407a,#162a52);
+  border-bottom:3px solid #ffc83d;
+  box-shadow:0 4px 0 #8a5d00,0 10px 30px rgba(0,0,0,.45);
+  position:sticky;top:0;z-index:40;
+}
+header h1{
+  font-size:22px;font-weight:800;letter-spacing:.3px;
+  background:linear-gradient(180deg,#fff6c9,#ffc83d 55%,#ff9f1a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #7a4a00) drop-shadow(0 0 8px rgba(255,200,61,.35));
+}
+.stat{
+  background:linear-gradient(180deg,#0d1a33,#13254a);border:2px solid #3a5a95;border-radius:20px;
+  padding:4px 12px;box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 2px 0 rgba(255,255,255,.08);
+  font-weight:700;
+}
+.stat b{font-size:16px;text-shadow:0 1px 0 #000}
+.stat:has(#money){border-color:#ffc83d;box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 0 12px rgba(255,200,61,.35)}
+.stat:has(#money) b{color:#ffd95e}
+.stat:has(#rep) b{color:#ffe27a}
+.chip{border-radius:14px;padding:3px 10px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.chip.ev{background:linear-gradient(180deg,#ffd760,#f0a800);color:#3a2600;border-color:#ffe9a0}
+.chip.bad{background:linear-gradient(180deg,#ff6b5e,#c8281e);border-color:#ff9a90;animation:chipPulse 1.6s ease-in-out infinite}
+@keyframes chipPulse{50%{box-shadow:0 0 12px rgba(255,90,79,.7)}}
+.hbtns button{
+  background:linear-gradient(180deg,#36589a,#243e70);border:none;border-bottom:3px solid #142748;
+  border-radius:10px;padding:4px 10px;font-weight:700;transition:transform .08s;
+}
+.hbtns button:hover{filter:brightness(1.15)}
+.hbtns button:active{transform:translateY(2px);border-bottom-width:1px}
+.hbtns button.on{background:linear-gradient(180deg,#ffe07a,#ffb81c);color:#3a2600;border-bottom-color:#a06a00}
+
+/* ---------- 3D viewport frame ---------- */
+#world{border:3px solid #ffc83d;border-radius:18px;box-shadow:0 0 0 5px #20365f,0 14px 40px rgba(0,0,0,.55)}
+#camBtns button,#photoBar button{
+  background:linear-gradient(180deg,rgba(54,88,154,.95),rgba(30,52,96,.95));border-bottom:3px solid #0f1f3d;
+  border-radius:10px;font-weight:700;font-family:var(--gfont);
+}
+#camBtns button:active{transform:translateY(2px);border-bottom-width:1px}
+#help{background:rgba(10,20,40,.7);border-radius:10px}
+.bubble{color:#1d2733;border:2px solid #1d2733;border-radius:12px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.float{text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.6);font-size:17px}
+
+/* ---------- panels ---------- */
+.panel{
+  background:linear-gradient(180deg,#1b3157,#132441);
+  border:2px solid #355a96;border-radius:20px;padding:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 4px rgba(13,24,48,.9),0 14px 32px rgba(0,0,0,.45);
+}
+.panel h2{
+  font-size:19px;font-weight:800;color:#ffd95e;text-shadow:0 2px 0 #5a3c00;
+  background:linear-gradient(90deg,rgba(255,200,61,.18),transparent);border-radius:10px;padding:4px 10px;margin:-2px -2px 10px;
+}
+h3{color:#8fb6ff;font-weight:800;letter-spacing:1px}
+
+/* ---------- tabs = chunky game buttons ---------- */
+#tabs{border-bottom:2px solid rgba(140,175,230,.18);padding-bottom:10px;gap:6px}
+#tabs button{
+  background:linear-gradient(180deg,#34568f,#22396a);color:#e4ecff;font-weight:700;font-size:13.5px;
+  border-radius:12px;border-bottom:4px solid #12223f;padding:7px 12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transition:transform .08s,filter .15s;
+}
+#tabs button:hover{filter:brightness(1.18);transform:translateY(-1px)}
+#tabs button:active{transform:translateY(3px);border-bottom-width:1px}
+#tabs button.on{
+  background:linear-gradient(180deg,#ffe58a,#ffbd2e);color:#3a2600;border-bottom-color:#a36800;
+  box-shadow:inset 0 1px 0 #fff6cf,0 0 14px rgba(255,200,61,.45);
+}
+.badge{box-shadow:0 0 0 2px #12223f;font-weight:800}
+
+/* ---------- buttons ---------- */
+button.btn{
+  border-radius:12px;font-weight:800;font-size:12.5px;padding:7px 12px;
+  background:linear-gradient(180deg,#5aa4ff,#2b6fe0);border-bottom:4px solid #1a4596;
+  text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.25);
+  transition:transform .08s,filter .15s;
+}
+button.btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+button.btn:active:not(:disabled){transform:translateY(3px);border-bottom-width:1px}
+button.btn.green{background:linear-gradient(180deg,#5fe39a,#1fae5d);border-bottom-color:#127040}
+button.btn.red{background:linear-gradient(180deg,#ff7b6f,#e0372b);border-bottom-color:#8f1a12}
+button.btn.gold{background:linear-gradient(180deg,#ffe58a,#ffb81c);color:#3a2600;border-bottom-color:#a06a00;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+button.btn.ghost{background:linear-gradient(180deg,#2f4d80,#223a66);color:#e4ecff;border-bottom-color:#12223f}
+button.btn:disabled,button.btn.ghost:disabled{background:linear-gradient(180deg,#46536b,#353f53);color:#8d99ad;border-bottom-color:#252c3a;text-shadow:none;box-shadow:none}
+button.small{background:linear-gradient(180deg,#34568f,#22396a);color:#fff;border:none;border-bottom:3px solid #12223f;border-radius:9px;font-weight:800}
+button.small.sel{background:linear-gradient(180deg,#ffe58a,#ffbd2e);color:#3a2600;border-bottom-color:#a36800}
+
+/* ---------- cards ---------- */
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:2px solid rgba(140,175,230,.2);border-radius:16px;padding:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 0 rgba(0,0,0,.25);
+}
+.card>b:first-child{display:block;font-size:16.5px;font-weight:800;color:#fff;margin-bottom:4px;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.card.job{border-color:#2ecc71;background:linear-gradient(180deg,rgba(46,204,113,.16),rgba(46,204,113,.05));box-shadow:0 0 16px rgba(46,204,113,.18),0 4px 0 rgba(0,0,0,.25)}
+.card.got,.card.tech.got{background:linear-gradient(180deg,rgba(255,200,61,.16),rgba(255,200,61,.04));border-color:rgba(255,200,61,.55)}
+.muted,small{color:var(--muted)}
+.price{color:#ffd95e;text-shadow:0 1px 0 #000}
+
+/* tags */
+.tag{background:rgba(255,255,255,.1);color:#dbe6ff;border:1px solid rgba(255,255,255,.14);border-radius:10px;font-weight:700}
+.tag.red{background:rgba(255,90,79,.2);color:#ffb3ac;border-color:rgba(255,90,79,.45)}
+.tag.green{background:rgba(46,204,113,.2);color:#9ff0c1;border-color:rgba(46,204,113,.45)}
+.tag.gold{background:rgba(255,200,61,.2);color:#ffe08a;border-color:rgba(255,200,61,.5)}
+
+/* bars: glossy XP bars with moving stripes */
+.bar,.goalbar,.mbar{background:#0b1529;box-shadow:inset 0 2px 4px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08)}
+.bar{height:10px;border-radius:6px}.goalbar{height:14px;border-radius:8px}
+.bar i,.goalbar i{
+  background-image:linear-gradient(45deg,rgba(255,255,255,.18) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.18) 75%,transparent 75%),linear-gradient(180deg,#6fb4ff,#2b6fe0);
+  background-size:16px 16px,100% 100%;animation:stripes 1s linear infinite;border-radius:inherit;
+}
+.goalbar i{background-image:linear-gradient(45deg,rgba(255,255,255,.2) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.2) 75%,transparent 75%),linear-gradient(90deg,#ffc83d,#2ecc71)}
+.bar i[style*="background"]{background-blend-mode:overlay}
+@keyframes stripes{to{background-position:16px 0,0 0}}
+
+/* tables & lists */
+td{border-bottom:1px solid rgba(140,175,230,.1);padding:4px 0}
+tr.total td{color:#ffd95e;font-size:14px}
+.wrow,.chap{border-bottom-color:rgba(140,175,230,.1)}
+.log{border-top-color:rgba(140,175,230,.2);color:#a9bbd8}
+.worker{background:rgba(255,255,255,.06);border:1px solid rgba(140,175,230,.2);border-radius:12px}
+.worker.sup{background:rgba(255,200,61,.14);border-color:rgba(255,200,61,.5)}
+.lvl{background:#ffc83d;color:#3a2600;font-weight:800}
+.ach{border-color:rgba(140,175,230,.2);border-radius:14px;background:rgba(255,255,255,.04)}
+.ach.got{background:linear-gradient(180deg,rgba(255,200,61,.2),rgba(255,200,61,.05));border-color:rgba(255,200,61,.6)}
+.hint{background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.4);color:#ffe9b0;border-radius:12px}
+.review{background:rgba(46,204,113,.1)}.review.bad{background:rgba(255,90,79,.1)}
+.fc,.slot,.gday,.trophy{background:rgba(255,255,255,.06);border:1px solid rgba(140,175,230,.2);border-radius:12px}
+.slot.door{background:rgba(46,204,113,.14)}
+.trophy.gold{background:linear-gradient(180deg,rgba(255,200,61,.28),rgba(255,200,61,.08));border-color:rgba(255,200,61,.6)}
+.trophy.silver{background:rgba(200,215,235,.14)}
+.gday.got{background:rgba(46,204,113,.16);border-color:#2ecc71}
+.gday.cur{background:rgba(255,200,61,.2);border-color:#ffc83d;box-shadow:0 0 0 3px rgba(255,200,61,.3),0 0 16px rgba(255,200,61,.4)}
+.opt{background:rgba(255,255,255,.06);border-color:rgba(140,175,230,.25);color:var(--ink)}
+.opt.on{background:rgba(46,204,113,.16);border-color:#2ecc71}
+.big2{color:#7dbbff;text-shadow:0 0 14px rgba(59,140,255,.5)}
+.tin,#seedIn{background:#0d1a33;color:var(--ink);border:2px solid #355a96;border-radius:10px}
+kbd{background:#24406f;border-color:#12223f;color:#fff}
+.chap.cur{color:#ffd95e}
+/* charts/maps stay on light plates so their drawn text stays readable */
+.spark,.chart,.map,.dsvg{background:#eef3fa;border-radius:12px}
+
+/* brighten the inline greens/reds the UI writes for dark backgrounds */
+[style*="color:#1e9e5e"]{color:#4ee08c!important}
+[style*="color:#c62828"],[style*="color:#d9534f"]{color:#ff7d72!important}
+[style*="color:#6b7887"]{color:#93a6c6!important}
+
+/* ---------- popups ---------- */
+.modal{background:radial-gradient(circle at 50% 40%,rgba(30,60,120,.55),rgba(5,10,22,.85));backdrop-filter:blur(3px)}
+.modal>div{
+  background:linear-gradient(180deg,#22406f,#152a4c);color:var(--ink);
+  border:3px solid #ffc83d;border-radius:24px;
+  box-shadow:0 0 0 6px #0f1f3d,0 0 40px rgba(255,200,61,.25),0 24px 60px rgba(0,0,0,.6);
+  animation:popIn .32s cubic-bezier(.2,1.4,.4,1);
+}
+.modal h2{color:#ffd95e;text-shadow:0 2px 0 #5a3c00;font-size:24px}
+@keyframes popIn{from{transform:scale(.7);opacity:0}}
+#tutBox,.hag,.rpc{background:linear-gradient(180deg,#22406f,#152a4c);color:var(--ink);border-color:#ffc83d}
+.rpc.end{background:linear-gradient(180deg,#5a4300,#3a2b00)}
+
+/* toasts */
+.toast{
+  background:linear-gradient(180deg,#2f5394,#1c3566);border:2px solid #5d86d0;border-radius:14px;font-weight:700;
+  box-shadow:0 4px 0 #0f1f3d,0 10px 24px rgba(0,0,0,.4);animation:toastIn .35s cubic-bezier(.2,1.4,.4,1);
+}
+.toast.bad{background:linear-gradient(180deg,#d9453a,#9e1f17);border-color:#ff8c82}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px) scale(.9)}}
+
+/* phone keeps a light screen, so force dark text inside it */
+#phone{border:3px solid #39557f}
+#phone .ptitle,#phone .pbody,#phone .papps,#phone .pbody .muted,#phone .pbody small{color:#1d2733}
+#phone .pbody .muted,#phone .pbody small{color:#5d6b7c}
+#phone .pbody td{border-bottom-color:#e4e9ef}
+#phone .tag{background:#eef2f6;color:#1d2733;border-color:#dde4ec}
+#phone .tag.green{background:#dff5e9;color:#1e7a4d}#phone .tag.red{background:#fde2e0;color:#b23b2f}
+
+/* scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#3a5a95 transparent}
+[dir=rtl] .panel h2{background:linear-gradient(270deg,rgba(255,200,61,.18),transparent)}
+@media(max-width:700px){header{position:static}header h1{font-size:18px}.panel{padding:10px;border-radius:16px}#tabs button{font-size:13px}}
