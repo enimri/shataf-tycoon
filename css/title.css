@@ -1,0 +1,76 @@
+/* ============================================================
+   Title screen & pause menu (pairs with js/title.js)
+   ============================================================ */
+#titleScreen{position:fixed;inset:0;z-index:65;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;color:#fff;transition:opacity .5s,visibility .5s}
+#titleScreen.gone{opacity:0;visibility:hidden;pointer-events:none}
+.tsShade{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 38%,rgba(10,22,48,.25) 0%,rgba(10,22,48,.7) 55%,rgba(6,12,28,.94) 100%),
+             linear-gradient(180deg,rgba(6,12,28,.55),rgba(6,12,28,0) 30%,rgba(6,12,28,.6))}
+body.titleUp .stage{filter:saturate(1.15)}
+.tsInner{position:relative;display:flex;flex-direction:column;align-items:center;gap:34px;padding:20px;width:min(520px,94vw)}
+
+/* ---------- logo ---------- */
+.tsLogo{display:flex;flex-direction:column;align-items:center;animation:tsIn .9s cubic-bezier(.2,1.4,.4,1) both}
+.tsBadge{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:54px;margin-bottom:-14px;z-index:1;
+  background:radial-gradient(circle at 35% 30%,#7fd3ff,#1e88e5 60%,#0d47a1);border:5px solid #ffc83d;
+  box-shadow:0 6px 0 #8a5d00,0 0 40px rgba(79,195,247,.65);animation:tsBob 3s ease-in-out infinite}
+.tsWords{display:flex;flex-direction:column;align-items:center;line-height:.86;transform:rotate(-3deg)}
+.tsWords span{font-weight:800;letter-spacing:2px;
+  background:linear-gradient(180deg,#fffbe0 0%,#ffe066 40%,#ffb31a 70%,#ff8a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #7a3f00) drop-shadow(0 6px 0 #3d1f00) drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.tsW1{font-size:clamp(54px,11vw,96px)}
+.tsW2{font-size:clamp(46px,9.4vw,82px);letter-spacing:6px!important;
+  background:linear-gradient(180deg,#e3f6ff 0%,#7fd3ff 45%,#1e88e5 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;
+  filter:drop-shadow(0 3px 0 #0d3a75) drop-shadow(0 6px 0 #071f42) drop-shadow(0 10px 18px rgba(0,0,0,.6))!important}
+.tsAr{margin-top:10px;font-size:clamp(20px,4vw,28px);font-weight:800;color:#ffe082;text-shadow:0 2px 0 #5c3a00,0 0 14px rgba(255,200,61,.4);direction:rtl}
+.tsTag{margin-top:4px;font-size:15px;color:#cfe3ff;text-shadow:0 2px 4px rgba(0,0,0,.7);text-align:center}
+
+/* ---------- buttons (shared with the pause menu) ---------- */
+.tsMenu,.psMenu{display:flex;flex-direction:column;gap:10px;width:100%;animation:tsIn .9s .15s cubic-bezier(.2,1.2,.4,1) both}
+.tsRow{display:flex;gap:8px}
+.tsRow .tsBtn{flex:1}
+.tsBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:12px 16px;border-radius:16px;cursor:pointer;
+  font:inherit;font-size:19px;font-weight:800;color:#fff;border:none;
+  background:linear-gradient(180deg,#4a6fb5,#2a4479);border-bottom:5px solid #15264a;box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .08s,filter .12s}
+.tsBtn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.tsBtn:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px}
+.tsBtn:disabled{opacity:.45;cursor:default}
+.tsBtn small{font-size:13px;font-weight:600;opacity:.85}
+.tsBtn.main small{color:#6b4300;opacity:1}
+.tsBtn.main{font-size:24px;padding:14px 16px;color:#3a2200;background:linear-gradient(180deg,#fff1a8,#ffc83d 55%,#ff9f1a);border-bottom-color:#9a5b00;
+  box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 28px rgba(255,200,61,.35),inset 0 1px 0 #fff}
+.tsBtn.small{font-size:15px;padding:10px 8px}
+.tsBtn.quit{background:linear-gradient(180deg,#e05252,#a82626);border-bottom-color:#5e1010}
+.tsLoading{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;color:#cfe3ff;margin-bottom:2px}
+.tsLoading i{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#ffc83d;animation:tsSpin .8s linear infinite}
+.tsFoot{position:absolute;bottom:12px;font-size:12px;color:rgba(255,255,255,.55)}
+
+@keyframes tsIn{from{opacity:0;transform:translateY(24px) scale(.92)}}
+@keyframes tsBob{50%{transform:translateY(-6px) rotate(-6deg)}}
+@keyframes tsSpin{to{transform:rotate(360deg)}}
+
+/* everything in-game hides while the title is up */
+body.titleUp header,body.titleUp #dock,body.titleUp #alerts,body.titleUp #sidePanel,body.titleUp #ledger,body.titleUp #dockTip,
+body.titleUp #camBtns,body.titleUp #help,body.titleUp #toasts,body.titleUp #tutBox,body.titleUp #haggleBox,body.titleUp #radioTicker,
+body.titleUp #phone,body.titleUp #loading{display:none!important}
+
+/* ---------- pause menu ---------- */
+#pauseModal{backdrop-filter:blur(4px);z-index:72}
+#pauseModal>div{width:min(400px,92vw);padding:22px 24px 16px!important}
+.psTitle{margin:0 0 16px!important;font-size:30px!important}
+.psHint{margin-top:12px;font-size:12px}
+
+/* ☰ HUD button */
+#menuBtn{flex:none;width:38px;height:34px;border-radius:10px;cursor:pointer;font-size:18px;font-weight:800;color:#3a2200;border:none;
+  background:linear-gradient(180deg,#fff1a8,#ffc83d);border-bottom:3px solid #9a5b00}
+#menuBtn:active{transform:translateY(2px);border-bottom-width:1px}
+
+@media(max-width:700px){
+  .tsInner{gap:22px}
+  .tsBadge{width:76px;height:76px;font-size:42px}
+  .tsBtn.main{font-size:21px}
+  .tsRow{flex-wrap:wrap}
+}
+@media(max-height:620px){ .tsBadge{display:none} .tsInner{gap:16px} }

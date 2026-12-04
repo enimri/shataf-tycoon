@@ -81,7 +81,7 @@
 
   addEventListener('keydown', e => {
     const dg = e.code && e.code.match(/^Digit(\d)$/);
-    if(dg && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+    if(dg && !body.classList.contains('titleUp') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
       if([...document.querySelectorAll('.modal')].some(m => m.style.display === 'flex')) return;
       e.stopImmediatePropagation();
       const h = HUBS.filter(x => hubTabs(x.id).some(isUnlocked))[+dg[1] - 1]; if(h) openHub(h.id);
@@ -89,7 +89,8 @@
     }
     if(e.key !== 'Escape') return;
     if(document.querySelector('.modal[style*="flex"]')) return; // let open popups handle Esc first
-    if(isOpen()) closePanel(); else body.classList.remove('ledgerOpen');
+    if(isOpen()){ closePanel(); renderHubs(); e.stopImmediatePropagation(); }
+    else if(body.classList.contains('ledgerOpen')){ body.classList.remove('ledgerOpen'); e.stopImmediatePropagation(); }
   }, true); // capture: runs before the game's own Esc handler closes popups
 
   // ---------- tab buttons: tag with their tab id, split icon / label ----------
