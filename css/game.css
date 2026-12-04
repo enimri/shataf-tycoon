@@ -200,3 +200,10 @@ kbd{background:#24406f;border-color:#12223f;color:#fff}
 *{scrollbar-width:thin;scrollbar-color:#3a5a95 transparent}
 [dir=rtl] .panel h2{background:linear-gradient(270deg,rgba(255,200,61,.18),transparent)}
 @media(max-width:700px){header{position:static}header h1{font-size:18px}.panel{padding:10px;border-radius:16px}#tabs button{font-size:13px}}
+/* new-game window: give it real width so options sit in rows instead of one long column */
+#newModal>div{width:min(880px,94vw);padding:18px 22px}
+#newModal .opts{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#newModal .opt{padding:8px 6px;gap:1px;border-radius:14px}
+#newModal .opt .big{font-size:26px}
+#newModal h3{margin:10px 0 6px}
+@media(max-width:700px){#newModal>div{padding:12px}#newModal .opts{grid-template-columns:1fr 1fr}}
