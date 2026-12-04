@@ -94,6 +94,19 @@
   }, true); // capture: runs before the game's own Esc handler closes popups
 
   // ---------- tab buttons: tag with their tab id, split icon / label ----------
+  // set() only skips a redraw when the HTML is unchanged, but dressing the buttons
+  // changes it, so the strip was rebuilt every frame and clicks got lost between
+  // press and release. Remember what was last asked for and skip repeats.
+  const lastAsked = new Map();
+  const _setL = set;
+  set = function(id, html){
+    if(id === 'tabs' || id === 'camBtns'){
+      const s = String(html), e = el(id);
+      if(e && lastAsked.get(id) === s && e.childElementCount) return;
+      lastAsked.set(id, s);
+    }
+    return _setL.apply(this, arguments);
+  };
   function updTitle(){
     const h = HUBS.find(x => x.id === hubOf(tab));
     el('spTitle').textContent = h.icon + ' ' + t('hub_' + h.id);
