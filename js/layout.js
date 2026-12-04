@@ -8,15 +8,34 @@
   const el = id => document.getElementById(id);
   const body = document.body, root = document.documentElement;
   body.classList.add('fs');
+  Object.assign(STR, {
+    hub_shop: ['Shop', 'المحل'], hub_make: ['Factory', 'المصنع'], hub_trade: ['Business', 'الأعمال'],
+    hub_city: ['City', 'المدينة'], hub_money: ['Money', 'المال'], hub_progress: ['Progress', 'التقدّم'],
+    hub_new: ['NEW', 'جديد'], hub_unlocked: ['New unlocked: {x}', 'انفتح جديد: {x}'],
+  });
 
   // ---------- event chips -> left alerts column ----------
   const alerts = document.createElement('div'); alerts.id = 'alerts';
   ['chips', 'chips2', 'chips3', 'chips4', 'chips5', 'chips6', 'chips7'].forEach(id => { const c = el(id); if(c) alerts.appendChild(c); });
   body.appendChild(alerts);
 
-  // ---------- tabs -> bottom dock ----------
+  // ---------- hubs -> bottom dock ----------
+  // 25+ tabs are grouped into a handful of hubs. The dock shows the hubs; the
+  // tabs of the open hub appear as a strip at the top of the side panel.
+  const HUBS = [
+    {id: 'shop', icon: '🏪', tabs: ['duel', 'store', 'counter', 'staff', 'decor']},
+    {id: 'make', icon: '🏭', tabs: ['factories', 'supply', 'research', 'design', 'logistics']},
+    {id: 'trade', icon: '🤝', tabs: ['deals', 'export', 'rival']},
+    {id: 'city', icon: '🌆', tabs: ['city', 'events', 'social', 'projects', 'museum', 'arcade']},
+    {id: 'money', icon: '💰', tabs: ['bank', 'stocks', 'empire', 'ventures']},
+    {id: 'progress', icon: '🏆', tabs: ['goals', 'stats', 'awards']},
+  ];
+  const hubOf = k => (HUBS.find(h => h.tabs.includes(k)) || HUBS[HUBS.length - 1]).id; // unknown tabs land in Progress
+  const hubTabs = h => TABS.filter(k => hubOf(k) === h);
+  const lastTab = {};
+
   const dock = document.createElement('nav'); dock.id = 'dock';
-  dock.appendChild(el('tabs'));
+  const hubBox = document.createElement('div'); hubBox.id = 'hubs'; dock.appendChild(hubBox);
   const sep = document.createElement('i'); sep.className = 'dockSep'; dock.appendChild(sep);
   const ledBtn = document.createElement('button'); ledBtn.id = 'ledgerBtn'; ledBtn.innerHTML = '<span class="ti">📒</span>';
   dock.appendChild(ledBtn);
@@ -26,6 +45,7 @@
   // ---------- tab content -> side panel ----------
   const side = document.createElement('aside'); side.id = 'sidePanel'; side.className = 'panel';
   side.innerHTML = '<div class="spHead"><h2 id="spTitle"></h2><button class="spClose" type="button">✕</button></div>';
+  side.appendChild(el('tabs'));
   side.appendChild(el('tabBody'));
   body.appendChild(side);
 
@@ -46,33 +66,46 @@
 
   const _setTabL = setTab;
   setTab = function(k){
-    // clicking the open tab's dock button (or pressing its number key) again closes the panel
-    const ev = window.event;
-    const fromUser = ev && (ev.type === 'keydown' || (ev.type === 'click' && ev.target.closest && ev.target.closest('#dock')));
-    if(fromUser && k === tab && isOpen()){ closePanel(); return; }
+    unlockTab(k); markSeen(k);
     _setTabL(k);
-    openPanel();
+    lastTab[hubOf(k)] = k;
+    openPanel(); renderHubs();
     el('tabBody').scrollTop = 0; requestAnimationFrame(() => { el('tabBody').scrollTop = 0; });
   };
+  function openHub(h){
+    if(isOpen() && hubOf(tab) === h){ closePanel(); renderHubs(); return; }
+    const vis = hubTabs(h).filter(isUnlocked); if(!vis.length) return;
+    setTab(vis.includes(lastTab[h]) ? lastTab[h] : vis.includes(tab) ? tab : vis[0]);
+  }
+  window.openHub = openHub;
 
   addEventListener('keydown', e => {
+    const dg = e.code && e.code.match(/^Digit(\d)$/);
+    if(dg && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+      if([...document.querySelectorAll('.modal')].some(m => m.style.display === 'flex')) return;
+      e.stopImmediatePropagation();
+      const h = HUBS.filter(x => hubTabs(x.id).some(isUnlocked))[+dg[1] - 1]; if(h) openHub(h.id);
+      return;
+    }
     if(e.key !== 'Escape') return;
     if(document.querySelector('.modal[style*="flex"]')) return; // let open popups handle Esc first
     if(isOpen()) closePanel(); else body.classList.remove('ledgerOpen');
   }, true); // capture: runs before the game's own Esc handler closes popups
 
-  // ---------- dock buttons: icon only, label in a tooltip ----------
-  function updTitle(){ dress(el('tabs'));
-    const on = el('tabs').querySelector('button.on');
-    el('spTitle').textContent = on ? (on.querySelector('.ti') ? on.querySelector('.ti').textContent + ' ' : '') + (on.dataset.label || '') : '';
+  // ---------- tab buttons: tag with their tab id, split icon / label ----------
+  function updTitle(){
+    const h = HUBS.find(x => x.id === hubOf(tab));
+    el('spTitle').textContent = h.icon + ' ' + t('hub_' + h.id);
   }
   function dressTabs(){ dress(el('tabs')); dress(el('camBtns'));
-    ledBtn.dataset.label = typeof t === 'function' ? t('accounts').replace(/^[^\p{L}]+/u, '') : 'Accounts';
-    if(isOpen()) updTitle();
+    const lab = t('accounts').replace(/^[^\p{L}]+/u, '');
+    if(ledBtn.dataset.label !== lab){ ledBtn.dataset.label = lab; ledBtn.innerHTML = `<span class="ti">📒</span><span class="hl">${lab}</span>`; }
+    filterStrip(); renderHubs();
   }
   function dress(box){
     if(!box) return;
     for(const b of box.querySelectorAll('button:not([data-fx])')){
+      const m = (b.getAttribute('onclick') || '').match(/setTab\('(\w+)'\)/); if(m) b.dataset.tab = m[1];
       const n = b.firstChild;
       if(n && n.nodeType === 3){
         const s = n.textContent.trim(), i = s.indexOf(' ');
@@ -84,8 +117,70 @@
       b.dataset.fx = 1;
     }
   }
+  // only the open hub's unlocked tabs show in the panel strip
+  function filterStrip(){
+    const h = hubOf(tab); let shown = 0;
+    for(const b of el('tabs').querySelectorAll('button')){
+      const k = b.dataset.tab, show = k && hubOf(k) === h && isUnlocked(k);
+      b.style.display = show ? '' : 'none'; if(show) shown++;
+      b.classList.toggle('isNew', !!k && isUnlocked(k) && !isSeen(k));
+    }
+    el('tabs').classList.toggle('single', shown < 2);
+  }
+  // badge for a tab = the game's own badge on its button (deal count, rival "!")
+  const tabBadge = k => { const b = el('tabs').querySelector(`button[data-tab="${k}"] .badge`); if(!b) return 0; const n = parseInt(b.textContent, 10); return isNaN(n) ? 1 : n; };
+  let hubSig = '';
+  function renderHubs(){
+    if(typeof S === 'undefined' || !S) return;
+    const cur = isOpen() ? hubOf(tab) : null;
+    const list = HUBS.map(h => {
+      const ks = hubTabs(h.id).filter(isUnlocked);
+      return {h, ks, n: ks.reduce((a, k) => a + tabBadge(k), 0), fresh: ks.some(k => !isSeen(k))};
+    }).filter(x => x.ks.length);
+    const sig = list.map(x => x.h.id + x.n + x.fresh).join() + cur + S.lang;
+    if(sig === hubSig) return; hubSig = sig;
+    hubBox.innerHTML = list.map(({h, n, fresh}, i) => `<button class="hub${cur === h.id ? ' on' : ''}" data-hub="${h.id}" data-label="${t('hub_' + h.id)} (${i + 1})" aria-label="${t('hub_' + h.id)}" onclick="openHub('${h.id}')"><span class="ti">${h.icon}</span><span class="hl">${t('hub_' + h.id)}</span>${n ? `<span class="badge">${n}</span>` : fresh ? `<span class="badge new">${t('hub_new')}</span>` : ''}</button>`).join('');
+    if(isOpen()) updTitle();
+  }
   new MutationObserver(dressTabs).observe(el('tabs'), {childList: true});
   if(el('camBtns')) new MutationObserver(dressTabs).observe(el('camBtns'), {childList: true});
+
+  // ---------- progressive unlocks ----------
+  // Side systems stay hidden until the player has grown into them. Sandbox shows everything.
+  const UNLOCK = {
+    supply: () => S.day >= 2 || S.earned >= 300, research: () => S.day >= 2 || S.earned >= 300,
+    deals: () => S.day >= 2, bank: () => S.day >= 2 || S.money < 100,
+    counter: () => S.day >= 3, decor: () => S.day >= 3, logistics: () => S.day >= 3, stats: () => S.day >= 3, awards: () => S.day >= 3,
+    city: () => S.day >= 4, social: () => S.day >= 4, design: () => S.day >= 4, arcade: () => S.day >= 4,
+    export: () => S.day >= 6 || S.earned >= 2000, rival: () => S.day >= 6 || (typeof rivalActive === 'function' && rivalActive()),
+    stocks: () => S.day >= 10 || S.earned >= 8000, projects: () => S.day >= 10 || S.earned >= 8000,
+    museum: () => S.day >= 10 || S.earned >= 8000, events: () => S.day >= 10 || S.earned >= 8000,
+    empire: () => S.day >= 15 || S.earned >= 20000, ventures: () => S.day >= 15 || S.earned >= 20000,
+  };
+  const isUnlocked = k => !S.unlocked || S.mode === 'sandbox' || !UNLOCK[k] || !!S.unlocked[k];
+  const isSeen = k => !S.seenTabs || !!S.seenTabs[k];
+  function unlockTab(k){ if(S.unlocked && !S.unlocked[k]){ S.unlocked[k] = true; } }
+  function markSeen(k){ if(S.seenTabs && !S.seenTabs[k]){ S.seenTabs[k] = true; hubSig = ''; } }
+  let unlockS = null;
+  function checkUnlocks(){
+    if(typeof S === 'undefined' || !S) return;
+    if(!S.unlocked || unlockS !== S){
+      // new game or an older save: unlock what the player has already reached, quietly
+      if(!S.unlocked){ S.unlocked = {}; S.seenTabs = {}; for(const k in UNLOCK) if(UNLOCK[k]()) S.unlocked[k] = S.seenTabs[k] = true; for(const k of TABS) if(!UNLOCK[k]) S.seenTabs[k] = true; }
+      unlockS = S; hubSig = ''; filterStrip(); renderHubs(); return;
+    }
+    const fresh = [];
+    for(const k in UNLOCK) if(!S.unlocked[k] && UNLOCK[k]()){ S.unlocked[k] = true; if(TABS.includes(k)) fresh.push(k); }
+    if(fresh.length){
+      hubSig = ''; filterStrip();
+      // one toast per batch, e.g. "New unlocked: 🛍️ Counter, 🪴 Decor"
+      if(S.mode !== 'sandbox') toast('🔓 ' + t('hub_unlocked', {x: fresh.map(k => (TAB_ICON[k] || '') + ' ' + t('tab_' + k)).join(S.lang === 'ar' ? '، ' : ', ')}));
+      if(typeof sfx === 'function') try{ sfx('ach'); }catch(e){}
+    }
+    renderHubs();
+  }
+  setInterval(checkUnlocks, 1000);
+  checkUnlocks();
   dressTabs();
 
   // one shared tooltip: above dock buttons, below the camera buttons
@@ -97,8 +192,10 @@
     tip.style.top = (below ? r.bottom + 8 : r.top - tip.offsetHeight - 10) + 'px';
   };
   for(const box of [dock, el('camBtns')]) if(box){ box.addEventListener('mouseover', showTip); box.addEventListener('mouseleave', () => tip.classList.remove('on')); box.addEventListener('click', () => tip.classList.remove('on')); }
-  // mouse wheel scrolls the dock sideways when it overflows
+  // mouse wheel scrolls the tab strip sideways when it overflows
   el('tabs').addEventListener('wheel', e => { if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){ el('tabs').scrollLeft += e.deltaY * (root.dir === 'rtl' ? -1 : 1); e.preventDefault(); } }, {passive: false});
+
+  if(typeof TUT !== 'undefined') TUT.forEach(st => { if(st.sel === '#tabs') st.sel = '#dock'; });
 
   // ---------- keep CSS in step with the real HUD / dock sizes ----------
   const header = document.querySelector('header');
