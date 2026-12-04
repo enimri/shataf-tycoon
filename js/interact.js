@@ -30,9 +30,11 @@
     let shift = 0;
     W3.hooks.push(() => {
       const cam = A.camera, sp = document.getElementById('sidePanel');
+      const open = sp && body.classList.contains('panelOpen');
+      if(!open && shift === 0) return;
       const w = dom.clientWidth, h = dom.clientHeight;
       let want = 0;
-      if(sp && body.classList.contains('panelOpen') && innerWidth > 700 && !blocked()){
+      if(open && innerWidth > 700 && !blocked()){
         const pw = Math.min(sp.offsetWidth + 16, w * .5);
         want = (document.dir === 'rtl' || document.documentElement.dir === 'rtl' ? -1 : 1) * pw / 2;
       }
@@ -221,17 +223,26 @@
     const markEls = {};
     function mark(id, x, y, z, html, onclick){
       let m = markEls[id];
-      if(!m){ m = markEls[id] = document.createElement('button'); m.className = 'wMark'; m.type = 'button'; marks.appendChild(m); }
+      if(!m){ m = markEls[id] = document.createElement('button'); m.className = 'wMark'; m.type = 'button'; m.style.display = 'none'; marks.appendChild(m); }
       if(m.dataset.h !== html){ m.dataset.h = html; m.innerHTML = html; }
-      m.onclick = onclick;
-      const s = A.toScreen(x, y, z);
-      m.style.display = s.vis ? '' : 'none';
-      m.style.transform = `translate(${s.x}px, ${s.y}px) translate(-50%, -100%)`;
+      m.onclick = onclick; m._p = [x, y, z];
       m._seen = true;
     }
-    let markT = 0;
-    W3.hooks.push(dt => {
-      markT += dt;
+    // follow the camera every frame (cheap); re-check what needs a marker 4× a second
+    let lastCheck = 0, lastPos = '';
+    W3.hooks.push(() => {
+      const ks = Object.keys(markEls); if(!ks.length) return;
+      const c = A.camera.position, sig = c.x.toFixed(2) + c.y.toFixed(2) + c.z.toFixed(2) + A.camera.view?.offsetX + ks.length;
+      if(sig === lastPos) return; lastPos = sig;
+      for(const k of ks){
+        const m = markEls[k], s = A.toScreen(...m._p), tr = `translate(${s.x | 0}px, ${s.y | 0}px) translate(-50%, -100%)`;
+        const d = s.vis ? '' : 'none';
+        if(m.style.display !== d) m.style.display = d;
+        if(m._tr !== tr){ m._tr = tr; m.style.transform = tr; }
+      }
+    });
+    W3.hooks.push(() => {
+      const now = performance.now(); if(now - lastCheck < 250) return; lastCheck = now; lastPos = '';
       for(const k in markEls) markEls[k]._seen = false;
       if(!blocked() || body.classList.contains('walking')){
         // store: something you make is out of stock on the shelf

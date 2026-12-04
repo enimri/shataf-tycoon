@@ -64,7 +64,7 @@ button.bought{animation:boughtPop .35s cubic-bezier(.2,1.6,.4,1)}
 .wMark::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:#9a5b00;border-bottom:0}
 .wMark:hover{filter:brightness(1.08)}
 .wmI{font-size:16px}
-@keyframes wmBob{50%{margin-top:-6px}}
+@keyframes wmBob{50%{translate:0 -6px}}
 .flashCard{animation:flashCard 1.2s ease-out}
 @keyframes flashCard{0%,30%{box-shadow:0 0 0 3px #ffc83d,0 0 24px rgba(255,200,61,.6)}100%{box-shadow:none}}
 body.photo #worldMarks,body.titleUp #worldMarks,body.photo #personCard,body.titleUp #personCard,body.titleUp #worldTip{display:none!important}
