@@ -151,3 +151,12 @@ body.fs #camBtns .tl{display:none}
   body.fs #camBtns button{width:34px;height:34px}
   body.fs #camBtns .ti{font-size:16px}
 }
+
+/* haggle cards stay centred in the visible world when the panel is open */
+@media(min-width:701px){ body.fs.panelOpen #haggleBox{inset-inline-start:calc((100vw - var(--spW) - 2 * var(--gap)) / 2)} }
+@media(max-width:1480px) and (min-width:701px){ body.fs header h1 #titleTxt{display:none} }
+@media(max-width:700px){
+  body.fs #toggles{width:auto;flex:1;min-width:0}
+  body.fs #menuBtn{height:32px;width:36px}
+  body.fs #haggleBox{max-width:calc(100vw - 16px);width:max-content;top:calc(var(--hudH) + 86px)}
+}
