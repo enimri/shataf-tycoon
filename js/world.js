@@ -609,7 +609,14 @@ function initWorld(){
       rivalBand.material = mat(b ? '#14324f' : '#c62828');
       rivalSign.set((b ? 'b' : 'r') + lang, (x, w, hh) => textFill(x, w, hh, b ? t('outlet_sign') : t('rival_sign'), 'bold 56px system-ui', '#fff', b ? '#14324f' : '#c62828'));
       rivalPriceTag.mesh.visible = !b;
-      rivalPriceTag.set(`${S.rival.price.basic}|${S.rival.price.chrome}|${lang}`, (x, w, hh) => textFill(x, w, hh, `${t('rival_deal')} ${t('ps_basic')} ${fmt2(S.rival.price.basic)} · ${t('ps_chrome')} ${fmt2(S.rival.price.chrome)}`, 'bold 38px system-ui', '#c62828', '#fff59d'));
+      rivalPriceTag.set(`${S.rival.price.basic}|${S.rival.price.chrome}|${lang}`, (x, w, hh) => {
+        // dark board, bright text: a pale board turns into a white blur in the night glow
+        const txt = `${t('rival_deal')} ${t('ps_basic')} ${fmt2(S.rival.price.basic)} · ${t('ps_chrome')} ${fmt2(S.rival.price.chrome)}`;
+        let fs = 38; x.font = `bold ${fs}px system-ui`;
+        while(fs > 20 && x.measureText(txt).width > w - 24){ fs -= 2; x.font = `bold ${fs}px system-ui`; }
+        x.fillStyle = '#3a0b0b'; x.fillRect(0, 0, w, hh); x.strokeStyle = '#ffeb3b'; x.lineWidth = 4; x.strokeRect(2, 2, w - 4, hh - 4);
+        textFill(x, w, hh, txt, x.font, '#ffeb3b');
+      });
       rivalLight.intensity = 0.3 + 1.4 * dk;
       animatePerson({walking: false, phase: tnow * 5}, rivalStaff, {});
     }
