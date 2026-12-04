@@ -73,6 +73,17 @@
       u.bot.value.copy(A.scene.fog.color).multiplyScalar(.9);
     });
 
+    // big unlit picture panels (the billboard, posters) are pure white-ish at full
+    // brightness; at night the glow turns them into a white blur, so dim them after dark
+    const panels = [];
+    A.scene.traverse(o => {
+      const m = o.material;
+      if(o.isMesh && m && m.isMeshBasicMaterial && m.map && m.map.isCanvasTexture && o.geometry.type === 'PlaneGeometry'){
+        const p = o.geometry.parameters; if(p.width * p.height >= 12) panels.push(m);
+      }
+    });
+    W3.hooks.push(() => { const k = 1 - .38 * A.darkness(S.hour); panels.forEach(m => m.color.setScalar(k)); });
+
     // force every material to pick up the new tone mapping
     A.scene.traverse(o => { if(o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.needsUpdate = true; }); });
 
