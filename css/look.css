@@ -38,3 +38,33 @@ button.bought{animation:boughtPop .35s cubic-bezier(.2,1.6,.4,1)}
 @media (prefers-reduced-motion: reduce){
   header .stat.gain,header .stat.loss,header .stat.bump,button.bought{animation:none}
 }
+
+/* ---------- world interaction (js/interact.js) ---------- */
+#worldTip{position:fixed;z-index:46;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:6px 11px;border-radius:11px;
+  background:rgba(13,26,51,.94);border:2px solid #ffc83d;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.45);opacity:0;transform:translateY(4px);transition:opacity .1s,transform .1s;white-space:nowrap}
+#worldTip.on{opacity:1;transform:none}
+#worldTip b{font-size:14px}#worldTip small{font-size:11px;color:#ffe082}
+#personCard{position:fixed;z-index:44;width:220px;padding:10px 12px 12px;border-radius:14px;transform:translate(-50%,calc(-100% - 10px));
+  background:linear-gradient(180deg,#25407a,#162a52);border:2px solid #3a5a95;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none;font-size:13px}
+#personCard.on{display:block;animation:pcIn .18s ease-out}
+#personCard::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-top-color:#3a5a95;border-bottom:0}
+.pcHead{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pcHead b{font-size:15px}
+.pcHead button{border:none;background:rgba(255,255,255,.12);color:#fff;border-radius:7px;width:24px;height:24px;cursor:pointer;font-weight:800}
+.pcSub{color:#b9cbe8;font-size:12px;margin:2px 0 6px}
+.pcRow{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.pcBar{height:7px;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden;margin:3px 0 6px}.pcBar i{display:block;height:100%;border-radius:4px}
+.pcThought{margin-top:4px;font-size:12px;color:#e3f2fd;font-style:italic}
+#personCard .btn{width:100%;margin-top:6px}
+@keyframes pcIn{from{opacity:0;transform:translate(-50%,calc(-100% + 0px)) scale(.9)}}
+#worldMarks{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.wMark{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:5px;padding:5px 11px 5px 7px;border:none;
+  border-radius:999px;font:inherit;font-size:13px;font-weight:800;color:#3a2200;white-space:nowrap;
+  background:linear-gradient(180deg,#fff1a8,#ffc83d);border-bottom:3px solid #9a5b00;box-shadow:0 6px 14px rgba(0,0,0,.45);animation:wmBob 1.4s ease-in-out infinite}
+.wMark::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:#9a5b00;border-bottom:0}
+.wMark:hover{filter:brightness(1.08)}
+.wmI{font-size:16px}
+@keyframes wmBob{50%{margin-top:-6px}}
+.flashCard{animation:flashCard 1.2s ease-out}
+@keyframes flashCard{0%,30%{box-shadow:0 0 0 3px #ffc83d,0 0 24px rgba(255,200,61,.6)}100%{box-shadow:none}}
+body.photo #worldMarks,body.titleUp #worldMarks,body.photo #personCard,body.titleUp #personCard,body.titleUp #worldTip{display:none!important}

@@ -159,6 +159,7 @@
     empire: () => S.day >= 15 || S.earned >= 20000, ventures: () => S.day >= 15 || S.earned >= 20000,
   };
   const isUnlocked = k => !S.unlocked || S.mode === 'sandbox' || !UNLOCK[k] || !!S.unlocked[k];
+  window.tabUnlocked = k => TABS.includes(k) && isUnlocked(k);
   const isSeen = k => !S.seenTabs || !!S.seenTabs[k];
   function unlockTab(k){ if(S.unlocked && !S.unlocked[k]){ S.unlocked[k] = true; } }
   function markSeen(k){ if(S.seenTabs && !S.seenTabs[k]){ S.seenTabs[k] = true; hubSig = ''; } }
