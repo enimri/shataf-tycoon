@@ -788,7 +788,7 @@ function initWorld(){
     sync();
     renderer.render(scene, camera);
   };
-  W3.makeShataf = makeShataf;
+  W3.makeShataf = makeShataf; W3.storeSign = storeSign;
   W3.api = {THREE, scene, camera, controls, renderer, world, makePersonMesh, animatePerson, poseFace, makeShataf, box, mat, label, textFill, canvasTex,
     store, storeFloor, toScreen, overlay, personMeshes, SX0, SX1, counter, sun, hemi, darkness, ground};
   rebuildDecor();

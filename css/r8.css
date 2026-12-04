@@ -85,3 +85,10 @@ body.letterbox::before{top:0}body.letterbox::after{bottom:0}
   .achPop.out,[dir=rtl] .achPop.out{animation-name:achLift}
 }
 @keyframes achDrop{from{transform:translateY(-140%);opacity:0}}@keyframes achLift{to{transform:translateY(-140%);opacity:0}}
+
+/* ---------- name your store ---------- */
+#nameModal .mbox{max-width:440px;width:92vw;text-align:center}
+.nmInput{display:block;width:100%;box-sizing:border-box;margin:14px 0 10px;padding:12px 14px;border-radius:12px;border:2px solid #ffc83d;background:rgba(0,0,0,.3);color:#fff;font:inherit;font-size:18px;font-weight:700;text-align:center;outline:none}
+.nmInput:focus{box-shadow:0 0 0 4px rgba(255,200,61,.25)}
+.nmPreview{margin:0 0 14px;padding:10px;border-radius:8px;background:#14324f;color:#fff;font-weight:900;font-size:18px;letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:inset 0 0 0 2px rgba(255,255,255,.15)}
+.nmCard{border-color:#ffc83d}
