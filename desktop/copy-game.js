@@ -19,6 +19,7 @@ function get(url){
 
 (async () => {
   fs.rmSync(out, {recursive: true, force: true});
+  fs.mkdirSync(out, {recursive: true});
   for(const f of COPY) if(fs.existsSync(path.join(root, f))) copy(path.join(root, f), path.join(out, f));
   // vendor every https://cdn.jsdelivr.net/... file the page imports
   let html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');

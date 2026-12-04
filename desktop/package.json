@@ -16,10 +16,29 @@
   },
   "build": {
     "appId": "com.shataftycoon.game",
-    "files": ["main.js", "game/**/*"],
-    "directories": {"output": "dist"},
-    "win": {"target": "nsis"},
-    "mac": {"target": "dmg", "category": "public.app-category.simulation-games"},
-    "linux": {"target": "AppImage"}
+    "files": [
+      "main.js",
+      "game/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.simulation-games"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "icon": "game/icons/icon-512.png",
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Shataf Tycoon"
+    }
   }
 }
