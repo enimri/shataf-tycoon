@@ -68,3 +68,11 @@ button.bought{animation:boughtPop .35s cubic-bezier(.2,1.6,.4,1)}
 .flashCard{animation:flashCard 1.2s ease-out}
 @keyframes flashCard{0%,30%{box-shadow:0 0 0 3px #ffc83d,0 0 24px rgba(255,200,61,.6)}100%{box-shadow:none}}
 body.photo #worldMarks,body.titleUp #worldMarks,body.photo #personCard,body.titleUp #personCard,body.titleUp #worldTip{display:none!important}
+
+/* ---------- daily gift calendar: compact tiles ---------- */
+.gcal{gap:6px;margin:12px 0 14px;align-items:start}
+.gday{position:relative;gap:0;padding:5px 2px 6px;line-height:1.15;justify-content:center}
+.gday small{font-size:10px;opacity:.8}
+.gday span{font-size:20px;line-height:1.2;margin:1px 0}
+.gday b{font-size:12px}
+.gday small:last-child:not(:first-child){position:absolute;top:17px;inset-inline-end:4px;font-size:10px;opacity:1}
