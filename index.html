@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#162a52">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Shataf Tycoon 3D — شطافة</title>
 <style>
   :root{--bg:#e9eef3;--panel:#fff;--ink:#1d2733;--muted:#6b7887;--line:#d9e2ea;--blue:#2f7fd8;--green:#22a06b;--red:#d9534f;--gold:#e0a526}
@@ -237,6 +243,18 @@
   .spsteps{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
   .tag.gold{background:#fff3cd;color:#8a6d00}
   @media(max-width:700px){#phone{inset:auto 8px 8px 8px;width:auto;height:70vh}.rgrid{grid-template-columns:repeat(5,48px);grid-template-rows:repeat(4,48px)}}
+  /* ----- extras 6 ----- */
+  #chips7{display:flex;gap:6px;flex-wrap:wrap}
+  .memPhoto{margin:10px auto;width:min(360px,80vw);background:#f3e3c3;border:10px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.4);transform:rotate(-2deg);padding:18px 10px 8px;filter:sepia(.75) contrast(1.05);color:#5d4037}
+  .memPhoto div{font-size:72px;line-height:1.2}.memPhoto small{display:block;font-style:italic;margin-top:6px;color:#5d4037}
+  .olySeq{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:8px 0}
+  .olyBar{position:relative;height:46px;margin:18px auto;width:min(520px,80vw);background:linear-gradient(90deg,#c62828,#f9a825 30%,#2e7d32 45%,#2e7d32 55%,#f9a825 70%,#c62828);border-radius:23px;border:3px solid #0f1f3d}
+  .olyZone{position:absolute;left:45%;width:10%;top:-6px;bottom:-6px;border:3px dashed #fff;border-radius:8px}
+  .olyMark{position:absolute;top:-12px;width:6px;height:64px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 10px #fff}
+  button.btn.big3{font-size:20px;padding:12px 34px}
+  .scode{height:90px;font-family:ui-monospace,Consolas,monospace;font-size:11px;word-break:break-all;margin:6px 0;resize:vertical}
+  .bragImg{width:min(360px,80vw);border-radius:14px;display:block;margin:8px auto;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .shareRow{gap:8px;margin:4px 0 10px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
@@ -261,6 +279,7 @@
   <div id="chips4"></div>
   <div id="chips5"></div>
   <div id="chips6"></div>
+  <div id="chips7"></div>
   <div class="spacer"></div>
   <div class="hbtns" id="speed"></div>
   <div class="hbtns" id="toggles"></div>
@@ -336,6 +355,7 @@
 <script src="js/i18n-extra3.js"></script>
 <script src="js/i18n-extra4.js"></script>
 <script src="js/i18n-extra5.js"></script>
+<script src="js/i18n-extra6.js"></script>
 <script src="js/sim.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/minigame.js"></script>
@@ -344,18 +364,21 @@
 <script src="js/extras3-sim.js"></script>
 <script src="js/extras4-sim.js"></script>
 <script src="js/extras5-sim.js"></script>
+<script src="js/extras6-sim.js"></script>
 <script src="js/world.js"></script>
 <script src="js/extras-world.js"></script>
 <script src="js/extras2-world.js"></script>
 <script src="js/extras3-world.js"></script>
 <script src="js/extras4-world.js"></script>
 <script src="js/extras5-world.js"></script>
+<script src="js/extras6-world.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/extras-ui.js"></script>
 <script src="js/extras2-ui.js"></script>
 <script src="js/extras3-ui.js"></script>
 <script src="js/extras4-ui.js"></script>
 <script src="js/extras5-ui.js"></script>
+<script src="js/extras6-ui.js"></script>
 <script type="module">
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';

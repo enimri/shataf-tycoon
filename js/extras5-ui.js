@@ -114,7 +114,7 @@ function onPhoneRing(){ Sound.play('toast'); setTimeout(() => Sound.play('toast'
 function renderPhone(){
   const p = $('phone'); if(!p || !p.classList.contains('open')) return;
   const apps = [['msgs', '💬'], ['news', '📰'], ['call', '📞'], ['bank', '🏦'], ['gallery', '🖼️'], ['life', '🏠'], ['style', '👕']];
-  const who = m => m.from === 'family' ? '👪 ' + t('family') : m.from === 'board' ? '🏛️ ' + t('board') : m.from === 'academy' ? '🎓 ' + t('academy') : `${BOSSES[m.from].icon} ${bossName(m.from)}`;
+  const who = m => (typeof SENDERS6 !== 'undefined' && SENDERS6[m.from]) ? SENDERS6[m.from] + ' ' + t('from_' + m.from) : !(m.from in BOSSES) && !['family', 'board', 'academy'].includes(m.from) ? '✉️' : m.from === 'family' ? '👪 ' + t('family') : m.from === 'board' ? '🏛️ ' + t('board') : m.from === 'academy' ? '🎓 ' + t('academy') : `${BOSSES[m.from].icon} ${bossName(m.from)}`;
   let body = '';
   if(phoneApp === 'msgs') body = S.msgs.length ? S.msgs.map((m, i) => `<div class="pmsg ${m.from in BOSSES ? 'boss' : ''}"><b>${who(m)}</b><small> · ${t('day')} ${m.day}</small><div>${t(m.key, m.vars)}</div>${m.action === 'report' ? `<button class="btn small2 green" onclick="reportFake(${i});renderPhone()">🚩 ${t('report')} ${fmt(100)}</button>` : m.action === 'done' ? `<small class="muted">✅ ${t('reported')}</small>` : ''}</div>`).join('') : `<div class="muted">${t('no_msgs')}</div>`;
   if(phoneApp === 'news') body = S.news.length ? S.news.map(n => `<div class="pnews"><small>${t('day')} ${n.day}</small><div>${t(n.key, n.vars)}</div></div>`).join('') : `<div class="muted">${t('no_news')}</div>`;
