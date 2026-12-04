@@ -47,7 +47,7 @@
     let removing = false;
     if(W3.setRemoving){ const _sr = W3.setRemoving; W3.setRemoving = v => { removing = !!v; return _sr(v); }; }
     const blocked = () => (W3.isPlacing && W3.isPlacing()) || removing || W3.walking ||
-      ['photo', 'driving', 'walking', 'replaying', 'titleUp'].some(c => body.classList.contains(c));
+      ['photo', 'driving', 'walking', 'replaying', 'titleUp', 'arranging'].some(c => body.classList.contains(c));
 
     // ---------- picking ----------
     const ray = new T.Raycaster(), mouse = new T.Vector2(), bb = new T.Box3(), v3 = new T.Vector3();
@@ -139,7 +139,7 @@
       outline(hover.obj || hover.top, !!hover.obj);
       tip.innerHTML = hover.kind === 'building' ? `<b>${hover.name}</b><small>${t('ia_click')}</small>`
         : hover.kind === 'worker' ? `<b>🧑‍🔧 ${WORKER_NAMES[hover.w.n][L()]}</b><small>${t('ia_worker')} · ${t('ia_level', {l: hover.w.lvl || 1})}</small>`
-        : `<b>🧍 ${t('ia_customer')}</b>`;
+        : `<b>${window.custTitle ? custTitle(hover.c) : '🧍 ' + t('ia_customer')}</b>`;
       tip.style.left = (e.clientX + 16) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; tip.classList.add('on');
     }
     dom.addEventListener('pointermove', e => {
@@ -194,8 +194,8 @@
       const tags = [c.plumber && '🔧 ' + t('ia_plumber'), c.tourist && '📷 ' + t('ia_tourist'), c.fan && '⚽ ' + t('ia_fan')].filter(Boolean);
       const want = c.carry || c.kind;
       const pat = c.maxPatience ? Math.round(c.patience / c.maxPatience * 100) : null;
-      return `<div class="pcHead"><b>🧍 ${t('ia_customer')}</b><button onclick="closePersonCard()">✕</button></div>
-        <div class="pcSub">${t(st)}${tags.length ? ' · ' + tags.join(' · ') : ''}</div>
+      return `<div class="pcHead"><b>${window.custTitle ? custTitle(c) : '🧍 ' + t('ia_customer')}</b><button onclick="closePersonCard()">✕</button></div>
+        <div class="pcSub">${t(st)}${tags.length ? ' · ' + tags.join(' · ') : ''}</div>${window.custExtra ? custExtra(c) : ''}
         ${want && c.state !== 'street' ? `<div class="pcRow"><span>🛒 ${t('ia_wants', {n: c.qty || 1, p: t('ps_' + want)})}</span></div>` : ''}
         ${pat !== null && c.state !== 'street' && c.state !== 'leaving' ? `<div class="pcRow"><span>⏳ ${t('ia_patience')}</span><b>${pat}%</b></div>${bar(pat, pat > 50 ? '#7ee081' : pat > 25 ? '#ffc83d' : '#ff6b6f')}` : ''}
         ${c.thought ? `<div class="pcThought">💭 ${typeof c.thought === 'string' ? (STR[c.thought] ? t(c.thought) : c.thought) : ''}</div>` : ''}`;

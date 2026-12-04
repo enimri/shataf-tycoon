@@ -80,11 +80,12 @@
   window.openHub = openHub;
 
   addEventListener('keydown', e => {
-    const dg = e.code && e.code.match(/^Digit(\d)$/);
-    if(dg && !body.classList.contains('titleUp') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+    // which hub does this key open? (rebindable in Settings → Controls)
+    const dg = window.hubKeyIndex ? hubKeyIndex(e) : (e.code && e.code.match(/^Digit(\d)$/) ? +e.code.slice(5) - 1 : -1);
+    if(dg >= 0 && !body.classList.contains('titleUp') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
       if([...document.querySelectorAll('.modal')].some(m => m.style.display === 'flex')) return;
       e.stopImmediatePropagation();
-      const h = HUBS.filter(x => hubTabs(x.id).some(isUnlocked))[+dg[1] - 1]; if(h) openHub(h.id);
+      const h = HUBS.filter(x => hubTabs(x.id).some(isUnlocked))[dg]; if(h) openHub(h.id);
       return;
     }
     if(e.key !== 'Escape') return;

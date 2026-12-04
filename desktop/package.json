@@ -1,0 +1,25 @@
+{
+  "name": "shataf-tycoon",
+  "productName": "Shataf Tycoon",
+  "version": "1.0.0",
+  "description": "Build a bathroom empire, one shataf at a time.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "copy": "node copy-game.js",
+    "start": "npm run copy && electron .",
+    "dist": "npm run copy && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.shataftycoon.game",
+    "files": ["main.js", "game/**/*"],
+    "directories": {"output": "dist"},
+    "win": {"target": "nsis"},
+    "mac": {"target": "dmg", "category": "public.app-category.simulation-games"},
+    "linux": {"target": "AppImage"}
+  }
+}
