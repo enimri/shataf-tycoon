@@ -122,12 +122,12 @@
   #flash.go{animation:flash .5s ease-out}@keyframes flash{from{opacity:.9}to{opacity:0}}
   body.walking #camBtns,body.walking #help{display:none}
   body.walking #walkHud{display:block}
-  #walkHint{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(20,50,79,.85);color:#fff;padding:6px 14px;border-radius:16px;font-size:13px;white-space:nowrap}
+  #walkHint{position:absolute;top:calc(var(--hudH, 90px) + 10px);z-index:45;left:50%;transform:translateX(-50%);background:rgba(20,50,79,.85);color:#fff;padding:6px 14px;border-radius:16px;font-size:13px;white-space:nowrap}
   .dpad{position:absolute;bottom:14px;inset-inline-start:14px;display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:4px}
   .dpad button,.ebtn,.exitw{background:rgba(20,50,79,.75);color:#fff;border:none;border-radius:10px;font-size:20px;cursor:pointer;touch-action:none}
   .dpad [data-k=up]{grid-column:2;grid-row:1}.dpad [data-k=left]{grid-column:1;grid-row:2}.dpad [data-k=down]{grid-column:2;grid-row:2}.dpad [data-k=right]{grid-column:3;grid-row:2}
   .ebtn{position:absolute;bottom:22px;inset-inline-end:20px;width:70px;height:70px;border-radius:50%;font-weight:800;font-size:26px;background:rgba(34,160,107,.9)}
-  .exitw{position:absolute;top:10px;inset-inline-end:10px;font-size:13px;padding:6px 12px}
+  .exitw{position:absolute;top:calc(var(--hudH, 90px) + 10px);z-index:45;inset-inline-end:10px;font-size:13px;padding:6px 12px}
   @media(pointer:fine){.dpad{opacity:.6}}
   /* ----- extras 2 ----- */
   #chips3{display:flex;gap:6px;flex-wrap:wrap}
