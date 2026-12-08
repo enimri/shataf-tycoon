@@ -248,7 +248,7 @@ function bragCanvas(){
   x.textAlign = 'center'; x.fillStyle = '#ffd95e'; x.font = 'bold 78px "Baloo Bhaijaan 2", system-ui'; x.fillText('🚿 ' + t('title_short'), 540, 120);
   x.fillStyle = '#cfe0ff'; x.font = '36px "Baloo Bhaijaan 2", system-ui'; x.fillText(t('brag_sub', {d: S.day}), 540, 170);
   const best = S.hist && S.hist.length ? Math.max(...S.hist.map(h => h.profit || 0)) : 0;
-  const stats = [['💰', fmt(S.money), t('cash')], ['🏆', fmt(S.earned), t('brag_earned')], ['⭐', S.rep.toFixed(1) + ' / 5', t('brag_rating')], ['🚿', S.sold.toLocaleString('en-US'), t('brag_sold')],
+  const stats = [['💰', fmt(S.money), t('cash')], ['🏆', fmt(S.earned), t('brag_earned')], ['⭐', S.rep.toFixed(1) + ' / 5', t('brag_rating')], ['🚿', fmtNum(S.sold), t('brag_sold')],
     ['🏭', S.factories.filter(f => f.owned).length + ' / ' + S.factories.length, t('brag_factories')], ['📈', fmt(best), t('brag_best')]];
   stats.forEach((s, i) => { const cx = 200 + (i % 3) * 340, cy = 860 + Math.floor(i / 3) * 190;
     x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(cx - 155, cy - 70, 310, 165); x.font = '54px system-ui'; x.fillStyle = '#fff'; x.fillText(s[0], cx, cy - 5);

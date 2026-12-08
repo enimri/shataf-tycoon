@@ -57,8 +57,22 @@ const factoryPrice = i => Math.round(FACTORY_DEF[i].buyCost * MOD.factoryCost);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const fmt = n => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
-const fmt2 = n => '$' + n.toFixed(2);
+// Money in each language's own number style (1.234 $ in German, 1 234 $ in French…). English and Arabic keep $1,234.
+const MONEY_LOCALES = {fr: 'fr-FR', tr: 'tr-TR', de: 'de-DE', ur: 'ur-PK', id: 'id-ID', ms: 'ms-MY', bn: 'bn-BD'};
+const _moneyFmt = {};
+const moneyFormatter = d => {
+  const lang = typeof S !== 'undefined' && S && S.lang, loc = MONEY_LOCALES[lang];
+  if(!loc) return null;
+  const k = lang + d;
+  if(!_moneyFmt[k]){
+    try{ _moneyFmt[k] = new Intl.NumberFormat(loc + '-u-nu-latn', {style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d}); }
+    catch(e){ _moneyFmt[k] = new Intl.NumberFormat(loc, {style: 'currency', currency: 'USD', minimumFractionDigits: d, maximumFractionDigits: d}); }
+  }
+  return _moneyFmt[k];
+};
+const fmt = n => { const f = moneyFormatter(0); return f ? f.format(Math.round(n)) : (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'); };
+const fmt2 = n => { const f = moneyFormatter(2); return f ? f.format(n) : '$' + n.toFixed(2); };
+const fmtNum = n => Math.round(n).toLocaleString((MONEY_LOCALES[typeof S !== 'undefined' && S && S.lang] || 'en-US') + '-u-nu-latn');
 const emptyCargo = () => ({basic: 0, chrome: 0, gold: 0, smart: 0});
 const blankDay = () => ({revenue: 0, branch: 0, contracts: 0, installs: 0, refunds: 0, materials: 0, wages: 0, upkeep: 0, fuel: 0, interest: 0,
   sold: 0, defects: 0, lost: 0, customers: 0});

@@ -55,8 +55,8 @@ EXTRA_TABS.ventures = function(){
       <div class="row">${f.stage < 3 ? FAKE_PLACES.map(p => btn(`🔎 ${t('fp_' + p)}`, `investigate('${p}')`, 50, 'ghost small2', f.tried === S.day ? 'disabled data-off' : '')).join('') : ''}${btn('🚓 ' + t('call_police'), 'callPolice()', undefined, f.stage >= 3 ? 'green' : 'red')}</div>
       <div class="muted">${t('fk_progress', {n: f.stage})}${f.tried === S.day ? ' · ' + t('fk_tomorrow') : ''}</div></div>` : '';
   const w = S.weekly;
-  const wkC = card('🏆 ' + t('weekly'), `<div><b>${t('wk_' + w.type)}</b> <small class="muted">${w.key}</small></div><div class="big2">${weekLive().toLocaleString()}</div><div class="muted">${t('wk_d')}</div>
-    <div class="trophies">${w.best.length ? w.best.map((b, i) => `<div class="trophy ${i === 0 ? 'gold' : i < 3 ? 'silver' : ''}"><span>${i === 0 ? '🏆' : i < 3 ? '🥈' : '🏅'}</span><small>${b.key}</small><b>${b.val.toLocaleString()}</b><small>${t('wk_' + b.type)}</small></div>`).join('') : `<span class="muted">${t('wk_none')}</span>`}</div>`);
+  const wkC = card('🏆 ' + t('weekly'), `<div><b>${t('wk_' + w.type)}</b> <small class="muted">${w.key}</small></div><div class="big2">${fmtNum(weekLive())}</div><div class="muted">${t('wk_d')}</div>
+    <div class="trophies">${w.best.length ? w.best.map((b, i) => `<div class="trophy ${i === 0 ? 'gold' : i < 3 ? 'silver' : ''}"><span>${i === 0 ? '🏆' : i < 3 ? '🥈' : '🏅'}</span><small>${b.key}</small><b>${fmtNum(b.val)}</b><small>${t('wk_' + b.type)}</small></div>`).join('') : `<span class="muted">${t('wk_none')}</span>`}</div>`);
   return fkC + `<div class="cols2"><div>${ipoC}${hamC}${acC}${spC}</div><div>${wkC}${techC}${lfC}${rrC}</div></div>`;
 };
 

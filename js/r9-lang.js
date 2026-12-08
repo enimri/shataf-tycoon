@@ -1,12 +1,13 @@
 // ============================================================
-//  ROUND 9 · MORE LANGUAGES: French, Turkish and German
-//  Every game string is translated in js/i18n-fr.js, i18n-tr.js and
-//  i18n-de.js; anything missing falls back to English.
-//  The 🌐 button cycles English → عربي → Français → Türkçe → Deutsch.
+//  MORE LANGUAGES: French, Turkish, German, Urdu, Indonesian, Malay, Bengali
+//  Every game string is translated in js/i18n-<lang>.js; anything missing
+//  falls back to English. The 🌐 button opens a language picker.
 // ============================================================
 (function(){
-  const LANGS = ['en', 'ar', 'fr', 'tr', 'de'];
-  window.LANG_NAMES = {en: 'English', ar: 'العربية', fr: 'Français', tr: 'Türkçe', de: 'Deutsch'};
+  const LANGS = ['en', 'ar', 'fr', 'tr', 'de', 'ur', 'id', 'ms', 'bn'];
+  window.LANG_NAMES = {en: 'English', ar: 'العربية', fr: 'Français', tr: 'Türkçe', de: 'Deutsch', ur: 'اردو', id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা'};
+  window.LANG_FLAGS = {en: '🇬🇧', ar: '🇯🇴', fr: '🇫🇷', tr: '🇹🇷', de: '🇩🇪', ur: '🇵🇰', id: '🇮🇩', ms: '🇲🇾', bn: '🇧🇩'};
+  window.LANGS = LANGS;
 
   const FR = {
     title: 'Shataf Tycoon 3D', title_short: 'Shataf Tycoon', day: 'Jour', open: 'Magasin ouvert', closed_until: 'Fermé (ouvre à {h}h)', d_short: 'j',
@@ -135,7 +136,9 @@
     sc_title: 'Senaryolar', ct_title: '🎮 Kontroller ve ekran', ct_full: 'Tam ekran',
   };
   // the full translations (js/i18n-fr.js, -tr.js, -de.js) win over the short lists above
-  const DICT = {fr: Object.assign({}, FR, window.STR_FR || {}), tr: Object.assign({}, TR, window.STR_TR || {}), de: Object.assign({}, window.STR_DE || {})};
+  const DICT = {fr: Object.assign({}, FR, window.STR_FR || {}), tr: Object.assign({}, TR, window.STR_TR || {}), de: Object.assign({}, window.STR_DE || {}),
+    ur: Object.assign({}, window.STR_UR || {}), id: Object.assign({}, window.STR_ID || {}), ms: Object.assign({}, window.STR_MS || {}), bn: Object.assign({}, window.STR_BN || {})};
+  window.LANG_DICT = DICT;
 
   const _t = t;
   t = function(key, vars = {}){
@@ -148,10 +151,30 @@
   // the title screen was drawn before this file loaded: redraw it in the saved language
   if(typeof S !== 'undefined' && S && DICT[S.lang] && window.renderTitle) try{ renderTitle(); }catch(e){}
 
-  // 🌐 cycles through the four languages
-  toggleLang = function(){
-    const i = LANGS.indexOf(S.lang);
-    S.lang = LANGS[(i + 1) % LANGS.length];
+  // 🌐 opens a picker with every language; after() redraws whatever screen asked (title, new game…)
+  function applyLang(code, after){
+    S.lang = code;
+    if(window.applyLocalNames) applyLocalNames();
     if(typeof renderAll === 'function') renderAll();
+    if(typeof after === 'function') try{ after(); }catch(e){}
+    else if(document.body.classList.contains('titleUp') && window.renderTitle) try{ renderTitle(); }catch(e){}
+  }
+  window.setLang = applyLang;
+  toggleLang = function(after){
+    const old = document.getElementById('langPick'); if(old){ old.remove(); return; }
+    const box = document.createElement('div');
+    box.id = 'langPick'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Language');
+    box.innerHTML = '<div class="lpCard"><div class="lpHead">🌐 Language · اللغة</div><div class="lpGrid">' +
+      LANGS.map(c => '<button class="lpBtn' + (c === S.lang ? ' on' : '') + '" data-l="' + c + '" lang="' + c + '"' + (c === 'ar' || c === 'ur' ? ' dir="rtl"' : '') + '><span>' + LANG_FLAGS[c] + '</span>' + LANG_NAMES[c] + '</button>').join('') +
+      '</div></div>';
+    box.addEventListener('click', e => {
+      const b = e.target.closest('.lpBtn');
+      if(b) applyLang(b.dataset.l, after);
+      if(b || e.target === box) box.remove();
+    });
+    box.addEventListener('keydown', e => { if(e.key === 'Escape'){ e.stopPropagation(); box.remove(); } });
+    document.body.appendChild(box);
+    const cur = box.querySelector('.lpBtn.on'); if(cur) cur.focus();
   };
+  window.toggleLang = toggleLang;
 })();

@@ -48,7 +48,7 @@
 
   function renderTitle(){
     el('tsTag').textContent = t('ts_tag');
-    el('tsLangNote').textContent = ({en:'English',ar:'العربية',fr:'Français',tr:'Türkçe',de:'Deutsch'})[S.lang]||'English';
+    el('tsLangNote').textContent = ({en:'English',ar:'العربية',fr:'Français',tr:'Türkçe',de:'Deutsch',ur:'اردو',id:'Bahasa Indonesia',ms:'Bahasa Melayu',bn:'বাংলা'})[S.lang]||'English';
     const info = hasSave ? `${t('ts_day', {d: S.day})} · ${fmt(S.money)} · ${S.over ? t('ts_over') : t('mode_' + (S.mode || 'classic'))}` : '';
     const dis = ready ? '' : ' disabled';
     el('tsMenu').innerHTML = (ready ? '' : `<div class="tsLoading"><i></i>${t('ts_loading')}</div>`) +
@@ -57,11 +57,11 @@
       <div class="tsRow">
         <button class="tsBtn small" onclick="openSaves()"${dis}>💾 ${t('ts_load')}</button>
         <button class="tsBtn small" onclick="openSettings()"${dis}>⚙️ ${t('ts_settings')}</button>
-        <button class="tsBtn small" onclick="titleLang()">🌐 ${({en:'English',ar:'العربية',fr:'Français',tr:'Türkçe',de:'Deutsch'})[S.lang]||'English'}</button>
+        <button class="tsBtn small" onclick="titleLang()">🌐 ${({en:'English',ar:'العربية',fr:'Français',tr:'Türkçe',de:'Deutsch',ur:'اردو',id:'Bahasa Indonesia',ms:'Bahasa Melayu',bn:'বাংলা'})[S.lang]||'English'}</button>
       </div>`;
   }
   window.renderTitle = renderTitle;
-  window.titleLang = () => { if(typeof toggleLang === 'function') toggleLang(); renderTitle(); };
+  window.titleLang = () => { if(typeof toggleLang === 'function') toggleLang(renderTitle); else renderTitle(); };
   window.titleContinue = () => { hideTitle(); };
   window.titleNew = () => { openNewGameModal(false); };
 

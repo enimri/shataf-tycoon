@@ -239,7 +239,7 @@ think = function(p, key, vars, time){
   const now = performance.now(); if(now < voiceT) return; voiceT = now + 3500;
   try{
     const u = new SpeechSynthesisUtterance(t(VOICE_KEYS[key]));
-    u.lang = ({ar:'ar-SA',fr:'fr-FR',tr:'tr-TR',de:'de-DE'})[S.lang] || 'en-US';
+    u.lang = ({ar:'ar-SA',fr:'fr-FR',tr:'tr-TR',de:'de-DE',ur:'ur-PK',id:'id-ID',ms:'ms-MY',bn:'bn-BD'})[S.lang] || 'en-US';
     const seed = (p.shirt || '').charCodeAt(2) || 5;
     u.pitch = 0.7 + (seed % 7) / 7 * 0.8; u.rate = 1.05; u.volume = 0.8;
     speechSynthesis.cancel(); speechSynthesis.speak(u);

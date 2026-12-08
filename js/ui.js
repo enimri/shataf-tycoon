@@ -89,7 +89,7 @@ function renderStaticHeader(){
   set('speed', [0, 1, 2, 4].map(s => `<button class="${S.speed === s ? 'on' : ''}" onclick="setSpeed(${s})">${s === 0 ? '⏸' : s + '×'}</button>`).join(''));
   set('toggles', `<button onclick="toggleSound()" title="${t('sound')}">${S.sound ? '🔊' : '🔇'}</button>
     <button onclick="toggleMusic()" title="${t('music')}" class="${S.music ? '' : 'off'}">🎵</button>
-    <button onclick="toggleLang()">🌐 ${({en:'English',ar:'العربية',fr:'Français',tr:'Türkçe',de:'Deutsch'})[S.lang]||'English'}</button>
+    <button onclick="toggleLang()">🌐 ${({en:'English',ar:'العربية',fr:'Français',tr:'Türkçe',de:'Deutsch',ur:'اردو',id:'Bahasa Indonesia',ms:'Bahasa Melayu',bn:'বাংলা'})[S.lang]||'English'}</button>
     <button onclick="askNewGame()">${t('new_game')}</button>`);
   set('camBtns', `<button onclick="W3.camView('all')">🌆 ${t('cam_all')}</button><button onclick="W3.camView('store')">🏪 ${t('cam_store')}</button>
     <button onclick="W3.camView('factory')">🏭 ${t('cam_factory')}</button><button onclick="W3.camView('f3')">🤖 ${t('f3')}</button>
@@ -279,7 +279,7 @@ function tabAwards(){
   const rows = b.length ? b.slice(0, 5).map((e, i) => `<tr><td>${['🥇', '🥈', '🥉', '4.', '5.'][i]} ${t('days_n', {n: e.days})}</td><td>⭐ ${e.rep} · ${e.date}</td></tr>`).join('') : `<tr><td class="muted">${t('board_empty')}</td><td></td></tr>`;
   return `<div class="cols2"><div><div class="muted" style="margin-bottom:6px">${t('ach_count', {n: Object.keys(S.ach).length, m: ACH.length})}</div><div class="achs">${list}</div></div>
     <div class="card"><b>🏆 ${t('leaderboard')}</b><div class="muted">${t('board_desc')}</div><table>${rows}</table>
-    <h3>${t('this_game')}</h3><table><tr><td>${t('total_sold')}</td><td>${S.sold.toLocaleString()}</td></tr><tr><td>${t('best_day')}</td><td>${fmt(S.stats.bestDay)}</td></tr>
+    <h3>${t('this_game')}</h3><table><tr><td>${t('total_sold')}</td><td>${fmtNum(S.sold)}</td></tr><tr><td>${t('best_day')}</td><td>${fmt(S.stats.bestDay)}</td></tr>
     <tr><td>${t('installs')}</td><td>${S.stats.installs} (${S.stats.perfect} ${t('perfect')})</td></tr><tr><td>${t('contracts_done')}</td><td>${S.stats.contracts}</td></tr>
     <tr><td>${t('refunds')}</td><td>${S.stats.refunds}</td></tr></table></div></div>`;
 }
@@ -315,7 +315,7 @@ function renderSide(){
 }
 
 function renderAll(){
-  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = S.lang; document.documentElement.dir = (S.lang === 'ar' || S.lang === 'ur') ? 'rtl' : 'ltr';
   renderStaticHeader(); renderHeader(); renderTabs(); renderTab(true); renderSide();
   set('staticText', `<span id="mgTitle"></span>`);
   for(const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);

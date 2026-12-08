@@ -334,7 +334,7 @@ setInterval(() => {
   el.innerHTML = `<span>📻 ${msg}</span>`; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
   jingle();
   if(S.sound && window.speechSynthesis){
-    try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(msg.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, '')); u.lang = ({ar:'ar-SA',fr:'fr-FR',tr:'tr-TR',de:'de-DE'})[S.lang] || 'en-US'; u.rate = 1.05; u.volume = .8; setTimeout(() => speechSynthesis.speak(u), 700); }catch(e){}
+    try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(msg.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, '')); u.lang = ({ar:'ar-SA',fr:'fr-FR',tr:'tr-TR',de:'de-DE',ur:'ur-PK',id:'id-ID',ms:'ms-MY',bn:'bn-BD'})[S.lang] || 'en-US'; u.rate = 1.05; u.volume = .8; setTimeout(() => speechSynthesis.speak(u), 700); }catch(e){}
   }
 }, 1000);
 

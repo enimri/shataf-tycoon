@@ -5,7 +5,7 @@
 //  • save slots show the store name, when you saved and a picture
 //  • gamepad support (Steam Deck / Xbox / PlayStation pads)
 // ============================================================
-const GAME_VERSION = '1.1.1';
+const GAME_VERSION = '1.2.0';
 (function(){
   Object.assign(STR, {
     wn_title: ['🆕 What\'s new in {v}', '🆕 الجديد في {v}'], wn_ok: ['Let\'s play', 'يلا نلعب'],
@@ -37,7 +37,7 @@ const GAME_VERSION = '1.1.1';
     let m = document.getElementById('wnModal');
     if(!m){ m = document.createElement('div'); m.id = 'wnModal'; m.className = 'modal'; m.innerHTML = '<div class="mbox"></div>'; document.body.appendChild(m); m.addEventListener('click', e => { if(e.target === m) closeWhatsNew(); }); }
     m.querySelector('.mbox').innerHTML = `<h2>${t('wn_title', {v: GAME_VERSION})}</h2>
-      <ul class="wnList">${[1, 2, 3, 4, 5, 6, 7].map(i => `<li>${t('wn_' + i)}</li>`).join('')}</ul>
+      <ul class="wnList">${(window.WN_ITEMS || [1, 2, 3, 4, 5, 6, 7].map(i => 'wn_' + i)).map(k => `<li>${t(k)}</li>`).join('')}</ul>
       <div class="row center"><button class="btn green" onclick="closeWhatsNew()">${t('wn_ok')}</button></div>`;
     m.style.display = 'flex'; paused = true;
   };
@@ -164,7 +164,7 @@ const GAME_VERSION = '1.1.1';
       if(down(9)){ const pm = document.getElementById('pauseModal'); if(pm && pm.style.display === 'flex' && window.closePause) closePause(); else if(window.openPause && !document.body.classList.contains('titleUp')) openPause(); }
       if(down(8) && W3.camView){ const v = ['store', 'all', 'factory', 'rival']; pad.view = ((pad.view || 0) + 1) % v.length; W3.camView(v[pad.view]); }
       if(down(4) || down(5)){ pad.hub = ((pad.hub + (down(5) ? 1 : -1)) % 6 + 6) % 6; hubKey(pad.hub + 1); }
-      if(down(12) || down(13)){ const sc = scrollable(target()); if(sc) sc.scrollTop += down(13) ? 160 : -160; }
+      if(down(12) || down(13)){ if(!(window.padSnap && padSnap(down(13) ? 1 : -1, pad))){ const sc = scrollable(target()); if(sc) sc.scrollTop += down(13) ? 160 : -160; } cur.style.transform = `translate(${pad.x}px,${pad.y}px)`; }
       if(down(14) || down(15)){ const sp2 = [1, 2, 4], i = Math.max(0, sp2.indexOf(S.speed)); setSpeed(sp2[Math.max(0, Math.min(2, i + (down(15) ? 1 : -1)))]); }
     }
     pad.prev = gp.buttons.map(b => b.pressed);
