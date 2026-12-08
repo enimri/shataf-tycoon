@@ -48,7 +48,7 @@
 
   function renderTitle(){
     el('tsTag').textContent = t('ts_tag');
-    el('tsLangNote').textContent = S.lang === 'ar' ? 'العربية' : 'English';
+    el('tsLangNote').textContent = ({en:'English',ar:'العربية',fr:'Français',tr:'Türkçe'})[S.lang]||'English';
     const info = hasSave ? `${t('ts_day', {d: S.day})} · ${fmt(S.money)} · ${S.over ? t('ts_over') : t('mode_' + (S.mode || 'classic'))}` : '';
     const dis = ready ? '' : ' disabled';
     el('tsMenu').innerHTML = (ready ? '' : `<div class="tsLoading"><i></i>${t('ts_loading')}</div>`) +
@@ -57,9 +57,10 @@
       <div class="tsRow">
         <button class="tsBtn small" onclick="openSaves()"${dis}>💾 ${t('ts_load')}</button>
         <button class="tsBtn small" onclick="openSettings()"${dis}>⚙️ ${t('ts_settings')}</button>
-        <button class="tsBtn small" onclick="titleLang()">🌐 ${S.lang === 'ar' ? 'English' : 'عربي'}</button>
+        <button class="tsBtn small" onclick="titleLang()">🌐 ${({en:'English',ar:'العربية',fr:'Français',tr:'Türkçe'})[S.lang]||'English'}</button>
       </div>`;
   }
+  window.renderTitle = renderTitle;
   window.titleLang = () => { if(typeof toggleLang === 'function') toggleLang(); renderTitle(); };
   window.titleContinue = () => { hideTitle(); };
   window.titleNew = () => { openNewGameModal(false); };

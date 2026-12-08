@@ -193,7 +193,7 @@ function renderNewGame(first){
       <button class="btn ghost" onclick="ngChoice.seed=Math.floor(Math.random()*999999);renderNewGame(${!!first})">🎲 ${t('random')}</button></div>
     <div class="row center" style="margin-top:14px">${first ? '' : `<button class="btn ghost" onclick="closeNewGame()">${t('cancel')}</button>`}
       <button class="btn green" onclick="startNew()">▶ ${t('start')}</button>
-      <button class="btn ghost" onclick="toggleLang();renderNewGame(${!!first})">${S.lang === 'ar' ? 'English' : 'عربي'}</button></div>`);
+      <button class="btn ghost" onclick="toggleLang();renderNewGame(${!!first})">🌐 ${({en:'English',ar:'العربية',fr:'Français',tr:'Türkçe'})[S.lang]||'English'}</button></div>`);
 }
 function closeNewGame(){ $('newModal').style.display = 'none'; paused = false; }
 function startNew(){

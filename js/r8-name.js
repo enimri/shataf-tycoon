@@ -65,13 +65,15 @@
   function drawSign(){
     const sign = W3.storeSign; if(!sign) return;
     const name = storeName();
-    sign.set('name|' + name, (x, w, h) => {
-      x.fillStyle = '#14324f'; x.fillRect(0, 0, w, h);
-      const text = name ? name.toUpperCase() : DEFAULT_SIGN;
+    const st = window.SIGN_STYLE ? SIGN_STYLE() : {bg: '#14324f', fg: '#ffffff', font: 'system-ui', logo: '', key: ''};
+    sign.set('name|' + name + '|' + st.key, (x, w, h) => {
+      x.fillStyle = st.bg; x.fillRect(0, 0, w, h);
+      let text = name ? name.toUpperCase() : DEFAULT_SIGN;
+      if(st.logo) text = st.logo + '  ' + text + '  ' + st.logo;
       let size = 62;
-      x.font = `bold ${size}px system-ui`;
-      while(size > 30 && x.measureText(text).width > w - 60){ size -= 2; x.font = `bold ${size}px system-ui`; }
-      x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, h / 2 + 2);
+      x.font = `bold ${size}px ${st.font}`;
+      while(size > 30 && x.measureText(text).width > w - 60){ size -= 2; x.font = `bold ${size}px ${st.font}`; }
+      x.fillStyle = st.fg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, h / 2 + 2);
     });
   }
 

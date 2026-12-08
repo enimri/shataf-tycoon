@@ -1,0 +1,59 @@
+/* ============================================================
+   Round 9: sign style, store front, requests, courses,
+   sandbox tools, what's new, update bar, save slots, gamepad
+   ============================================================ */
+
+/* ---------- sign & awning ---------- */
+.ssCard,.sfCard{border-color:#ffc83d}
+.ssPrev{margin:10px 0 0;padding:10px 12px;border-radius:8px 8px 0 0;text-align:center;font-weight:900;font-size:18px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ssAwnPrev{display:flex;height:12px;margin:0 0 10px;border-radius:0 0 6px 6px;overflow:hidden}
+.ssAwnPrev i{flex:1}
+.ssRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;flex-wrap:wrap}
+.ssRow>span{font-size:13px;color:#b9c8e2}
+.ssRow>div{display:flex;flex-wrap:wrap;gap:5px}
+.ssSw{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}
+.ssSw.on{border-color:#ffc83d;box-shadow:0 0 0 3px rgba(255,200,61,.35)}
+.ssFont{min-width:34px;height:30px;border-radius:8px;border:1px solid rgba(140,175,230,.3);background:rgba(255,255,255,.06);color:#fff;font-size:15px;cursor:pointer}
+.ssFont.on{background:#ffc83d;color:#3a2200;border-color:#ffc83d}
+.sfRow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(140,175,230,.15)}
+.sfRow:first-of-type{border-top:none}
+
+/* ---------- requests & courses ---------- */
+.rqCard{border-color:#7ee081}
+.rqRow{display:flex;align-items:center;gap:10px;padding:8px;margin-top:6px;border-radius:10px;background:rgba(255,255,255,.05)}
+.rqRow.urgent{background:rgba(255,107,111,.12);box-shadow:inset 3px 0 0 #ff6b6f}
+.rqWho{font-size:26px;width:36px;text-align:center}
+.rqEmpty{margin-top:8px;font-style:italic}
+.coRow{padding:5px 0;border-top:1px solid rgba(140,175,230,.12);gap:6px;flex-wrap:wrap}
+
+/* ---------- sandbox tools ---------- */
+#sbModal .mbox{max-width:560px;width:94vw}
+.sbRow{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.sbRow>div{display:flex;flex-wrap:wrap;gap:5px}
+.sbRow input[type=range]{width:100%}
+.sbChip{cursor:pointer;background:linear-gradient(180deg,#b388ff,#7c4dff)!important;color:#fff!important;font-weight:800}
+
+/* ---------- what's new & update bar ---------- */
+#wnModal .mbox{max-width:520px;width:94vw}
+.wnList{text-align:start;margin:12px 0 16px;padding-inline-start:4px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.wnList li{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06)}
+#updBar{position:fixed;left:16px;bottom:calc(var(--dockH, 70px) + 20px);z-index:88;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-radius:14px;
+  background:rgba(13,26,51,.95);border:2px solid #7ee081;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:achIn .45s cubic-bezier(.2,1.2,.4,1)}
+[dir=rtl] #updBar{left:auto;right:16px}
+
+/* ---------- save slots ---------- */
+.slotCard{text-align:start;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.slotCard>*:not(.slotPic){grid-column:2}
+.slotPic{grid-row:1 / span 4;width:128px;height:72px;object-fit:cover;border-radius:8px;border:1px solid rgba(140,175,230,.3)}
+.slotMeta{display:flex;flex-direction:column}
+
+/* ---------- gamepad pointer ---------- */
+#padCursor{position:fixed;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;z-index:9999;pointer-events:none;display:none;
+  background:rgba(255,200,61,.35);border:3px solid #ffc83d;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 14px rgba(255,200,61,.6);transition:width .08s,height .08s}
+body.padMode #padCursor{display:block}
+#padCursor.down{width:14px;height:14px;left:-7px;top:-7px;background:#ffc83d}
+
+@media(max-width:700px){
+  .slotPic{width:96px;height:54px}
+  #updBar{left:8px;right:8px;bottom:auto;top:calc(var(--hudH, 90px) + 8px);flex-wrap:wrap}
+}

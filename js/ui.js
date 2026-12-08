@@ -89,7 +89,7 @@ function renderStaticHeader(){
   set('speed', [0, 1, 2, 4].map(s => `<button class="${S.speed === s ? 'on' : ''}" onclick="setSpeed(${s})">${s === 0 ? '⏸' : s + '×'}</button>`).join(''));
   set('toggles', `<button onclick="toggleSound()" title="${t('sound')}">${S.sound ? '🔊' : '🔇'}</button>
     <button onclick="toggleMusic()" title="${t('music')}" class="${S.music ? '' : 'off'}">🎵</button>
-    <button onclick="toggleLang()">${S.lang === 'ar' ? 'English' : 'عربي'}</button>
+    <button onclick="toggleLang()">🌐 ${({en:'English',ar:'العربية',fr:'Français',tr:'Türkçe'})[S.lang]||'English'}</button>
     <button onclick="askNewGame()">${t('new_game')}</button>`);
   set('camBtns', `<button onclick="W3.camView('all')">🌆 ${t('cam_all')}</button><button onclick="W3.camView('store')">🏪 ${t('cam_store')}</button>
     <button onclick="W3.camView('factory')">🏭 ${t('cam_factory')}</button><button onclick="W3.camView('f3')">🤖 ${t('f3')}</button>
