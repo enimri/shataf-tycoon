@@ -5,7 +5,7 @@
 //  • save slots show the store name, when you saved and a picture
 //  • gamepad support (Steam Deck / Xbox / PlayStation pads)
 // ============================================================
-const GAME_VERSION = '1.1.0';
+const GAME_VERSION = '1.1.1';
 (function(){
   Object.assign(STR, {
     wn_title: ['🆕 What\'s new in {v}', '🆕 الجديد في {v}'], wn_ok: ['Let\'s play', 'يلا نلعب'],
@@ -15,7 +15,7 @@ const GAME_VERSION = '1.1.0';
     wn_4: ['🎯 Specialist courses: choose what your workers learn (Staff tab)', '🎯 دورات تخصص: اختار شو يتعلموا عمّالك (تبويب الموظفين)'],
     wn_5: ['❄️ Winter: snow days, burst-pipe emergencies and New Year lights', '❄️ الشتا: أيام تلج، طوارئ مواسير مفقوعة، وأضواء رأس السنة'],
     wn_6: ['🧪 Sandbox tools: set the time, weather and season, call a crowd', '🧪 أدوات الوضع الحر: غيّر الوقت والطقس والفصل، وجيب زحمة'],
-    wn_7: ['🎮 Gamepad support and 🌐 French and Turkish', '🎮 دعم يد التحكم و🌐 الفرنسية والتركية'],
+    wn_7: ['🎮 Gamepad support and 🌐 French, Turkish and German', '🎮 دعم يد التحكم و🌐 الفرنسية والتركية والألمانية'],
     up_new: ['🆕 Version {v} is out!', '🆕 نزلت النسخة {v}!'], up_get: ['Download', 'نزّلها'], up_later: ['Later', 'بعدين'],
     sl_name: ['Store', 'المحل'], sl_saved: ['Saved {d}', 'محفوظ {d}'],
     gp_on: ['🎮 Controller connected — left stick moves the pointer, A clicks', '🎮 انوصلت يد التحكم — العصا اليسار بتحرك المؤشر، A للضغط'],

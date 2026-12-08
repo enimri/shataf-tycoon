@@ -1,12 +1,12 @@
 // ============================================================
-//  ROUND 9 · MORE LANGUAGES: French and Turkish
-//  The menus, HUD, tabs, title screen, store and the newest
-//  features are translated; anything not listed falls back to
-//  English. The 🌐 button now cycles English → عربي → Français → Türkçe.
+//  ROUND 9 · MORE LANGUAGES: French, Turkish and German
+//  Every game string is translated in js/i18n-fr.js, i18n-tr.js and
+//  i18n-de.js; anything missing falls back to English.
+//  The 🌐 button cycles English → عربي → Français → Türkçe → Deutsch.
 // ============================================================
 (function(){
-  const LANGS = ['en', 'ar', 'fr', 'tr'];
-  window.LANG_NAMES = {en: 'English', ar: 'العربية', fr: 'Français', tr: 'Türkçe'};
+  const LANGS = ['en', 'ar', 'fr', 'tr', 'de'];
+  window.LANG_NAMES = {en: 'English', ar: 'العربية', fr: 'Français', tr: 'Türkçe', de: 'Deutsch'};
 
   const FR = {
     title: 'Shataf Tycoon 3D', title_short: 'Shataf Tycoon', day: 'Jour', open: 'Magasin ouvert', closed_until: 'Fermé (ouvre à {h}h)', d_short: 'j',
@@ -134,7 +134,8 @@
     wn_6: '🧪 Serbest mod araçları: saat, hava, mevsim, kalabalık', wn_7: '🎮 Oyun kolu desteği ve 🌐 Fransızca ve Türkçe',
     sc_title: 'Senaryolar', ct_title: '🎮 Kontroller ve ekran', ct_full: 'Tam ekran',
   };
-  const DICT = {fr: FR, tr: TR};
+  // the full translations (js/i18n-fr.js, -tr.js, -de.js) win over the short lists above
+  const DICT = {fr: Object.assign({}, FR, window.STR_FR || {}), tr: Object.assign({}, TR, window.STR_TR || {}), de: Object.assign({}, window.STR_DE || {})};
 
   const _t = t;
   t = function(key, vars = {}){
