@@ -120,9 +120,17 @@ function initExtrasWorld(){
   Walk.interact = () => {
     if(!Walk.active) return;
     if(nearCounter()) { if(serve()) Sound.play('cash'); }
-    else if(inStore()){ mop(8); A.toScreen && floatAt(P.x, 2.6, P.z, '🧽 +8%'); }
+    else if(inStore() && !spotless()){ mop(8); mopLabel(); }
   };
-  function floatAt(x, y, z, text){ floats.push({x, y, z, text, color: '#00796b', t: 0}); }
+  // mopping shows how clean the shop is now: one label at a time, in front of you so first person sees it too
+  const spotless = () => Math.round(S.clean) >= 100;
+  let mopped = null;
+  function mopLabel(){
+    clearMop();
+    mopped = {x: P.x + Math.sin(P.yaw) * 2, y: 2, z: P.z + Math.cos(P.yaw) * 2, text: `🧼 ${t('cleanliness')} ${Math.round(S.clean)}%`, color: '#fff', t: 0};
+    floats.push(mopped);
+  }
+  function clearMop(){ if(mopped) floats = floats.filter(f => f !== mopped); mopped = null; }
   addEventListener('keydown', e => {
     if(!Walk.active) return;
     if(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'].includes(e.code)){ keys[e.code] = true; e.preventDefault(); }
@@ -201,6 +209,8 @@ function initExtrasWorld(){
         const mask = new THREE.Mesh(new THREE.BoxGeometry(.3, .08, .05), mat('#000000')); mask.position.set(0, 1.92, .2); m.add(mask);
       }
     }
+    // labels fade with game time, so while the game is paused this one fades by itself
+    if(mopped){ if(!S.speed) mopped.t += dt; if(mopped.t >= 1.6 || !floats.includes(mopped)) clearMop(); }
     // walk mode
     if(Walk.active){
       let f = 0, s = 0;
@@ -226,7 +236,7 @@ function initExtrasWorld(){
       tmp.set(P.x - Math.sin(P.yaw) * 4.2, 3.1, P.z - Math.cos(P.yaw) * 4.2);
       A.camera.position.lerp(tmp, Math.min(1, dt * 8));
       A.camera.lookAt(P.x + Math.sin(P.yaw) * 2, 1.6, P.z + Math.cos(P.yaw) * 2);
-      const hint = nearCounter() ? t('walk_e_serve') : inStore() ? t('walk_e_mop') : t('walk_hint');
+      const hint = nearCounter() ? t('walk_e_serve') : inStore() && !spotless() ? t('walk_e_mop') : t('walk_hint');
       const hEl = document.getElementById('walkHint'); if(hEl && hEl.textContent !== hint) hEl.textContent = hint;
     }
     // photo: hide bubbles
