@@ -5,7 +5,7 @@
 //  • save slots show the store name, when you saved and a picture
 //  • gamepad support (Steam Deck / Xbox / PlayStation pads)
 // ============================================================
-const GAME_VERSION = '1.3.0';
+const GAME_VERSION = '1.3.1';
 (function(){
   Object.assign(STR, {
     wn_title: ['🆕 What\'s new in {v}', '🆕 الجديد في {v}'], wn_ok: ['Let\'s play', 'يلا نلعب'],
