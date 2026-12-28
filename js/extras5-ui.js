@@ -113,9 +113,10 @@ function togglePhone(app){
 function onPhoneRing(){ Sound.play('toast'); setTimeout(() => Sound.play('toast'), 350); togglePhone('call'); }
 function renderPhone(){
   const p = $('phone'); if(!p || !p.classList.contains('open')) return;
-  const apps = [['msgs', '💬'], ['news', '📰'], ['call', '📞'], ['bank', '🏦'], ['gallery', '🖼️'], ['life', '🏠'], ['style', '👕']];
+  const apps = [['home', '🔔'], ['msgs', '💬'], ['news', '📰'], ['call', '📞'], ['bank', '🏦'], ['gallery', '🖼️'], ['life', '🏠'], ['style', '👕']];
   const who = m => (typeof SENDERS6 !== 'undefined' && SENDERS6[m.from]) ? SENDERS6[m.from] + ' ' + t('from_' + m.from) : !(m.from in BOSSES) && !['family', 'board', 'academy'].includes(m.from) ? '✉️' : m.from === 'family' ? '👪 ' + t('family') : m.from === 'board' ? '🏛️ ' + t('board') : m.from === 'academy' ? '🎓 ' + t('academy') : `${BOSSES[m.from].icon} ${bossName(m.from)}`;
   let body = '';
+  if(phoneApp === 'home') body = PovPhone.home();
   if(phoneApp === 'msgs') body = S.msgs.length ? S.msgs.map((m, i) => `<div class="pmsg ${m.from in BOSSES ? 'boss' : ''}"><b>${who(m)}</b><small> · ${t('day')} ${m.day}</small><div>${t(m.key, m.vars)}</div>${m.action === 'report' ? `<button class="btn small2 green" onclick="reportFake(${i});renderPhone()">🚩 ${t('report')} ${fmt(100)}</button>` : m.action === 'done' ? `<small class="muted">✅ ${t('reported')}</small>` : ''}</div>`).join('') : `<div class="muted">${t('no_msgs')}</div>`;
   if(phoneApp === 'news') body = S.news.length ? S.news.map(n => `<div class="pnews"><small>${t('day')} ${n.day}</small><div>${t(n.key, n.vars)}</div></div>`).join('') : `<div class="muted">${t('no_news')}</div>`;
   if(phoneApp === 'call'){
@@ -140,7 +141,10 @@ function renderPhone(){
   }
   const html = `<div class="ptop"><span>${clockStr()}</span><span>📶 🔋</span></div><div class="ptitle">${apps.find(a => a[0] === phoneApp)[1]} ${t('app_' + phoneApp)}<button class="pclose" onclick="togglePhone()">✕</button></div>
     <div class="pbody">${body}</div><div class="papps">${apps.map(([k, ic]) => `<button class="${phoneApp === k ? 'on' : ''}" onclick="phoneApp='${k}';${k === 'msgs' ? 'S.unread=0;' : ''}renderPhone()">${ic}${k === 'msgs' && S.unread ? '<i></i>' : ''}${k === 'call' && S.call && !S.call.done ? '<i></i>' : ''}</button>`).join('')}</div>`;
-  if(p.dataset.h !== html){ p.innerHTML = html; p.dataset.h = html; }
+  if(p.dataset.h !== html){
+    const old = p.querySelector('.pbody'), top = old && p.dataset.app === phoneApp ? old.scrollTop : 0;     // stay where you were reading
+    p.innerHTML = html; p.dataset.h = html; p.dataset.app = phoneApp; if(top) p.querySelector('.pbody').scrollTop = top;
+  }
 }
 setInterval(() => { if($('phone') && $('phone').classList.contains('open') && phoneApp !== 'call') renderPhone(); }, 1000);
 

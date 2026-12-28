@@ -56,7 +56,7 @@ renderStaticHeader = function(){
   _renderStatic();
   const cb = $('camBtns');
   if(cb && !cb.querySelector('.xbtn')) cb.insertAdjacentHTML('beforeend',
-    `<button class="xbtn" onclick="Walk.start()">🚶 ${t('walk_mode')}</button><button class="xbtn" onclick="Photo.toggle()">📸 ${t('photo_mode')}</button>`);
+    `<button class="xbtn" onclick="POV.start()">👀 ${t('pov')}</button><button class="xbtn" onclick="Walk.start()">🚶 ${t('walk_mode')}</button><button class="xbtn" onclick="Photo.toggle()">📸 ${t('photo_mode')}</button>`);
 };
 
 // ---------- helpers ----------
@@ -86,7 +86,7 @@ const EXTRA_TABS = {
       <table><tr><td>${t('mode')}</td><td><b>${t('mode_' + S.mode)}</b></td></tr><tr><td>${t('city_seed')}</td><td><b>#${S.seed}</b></td></tr>
       <tr><td>${t('season')}</td><td><b>${t('season_' + season() + '_icon')} ${t('season_' + season())}</b> · ${t('season_' + season() + '_d')}</td></tr></table>`);
     const tools = card('🎮 ' + t('play_modes'), `<div class="muted">${t('walk_d')}</div>
-      <div class="row">${btn('🚶 ' + t('walk_mode'), 'Walk.start()', undefined, 'green')}${btn('📸 ' + t('photo_mode'), 'Photo.toggle()', undefined, 'ghost')}</div>`);
+      <div class="row">${btn('👀 ' + t('pov'), 'POV.start()', undefined, 'green')}${btn('🚶 ' + t('walk_mode'), 'Walk.start()', undefined, 'green')}${btn('📸 ' + t('photo_mode'), 'Photo.toggle()', undefined, 'ghost')}</div>`);
     return `<div class="cols2"><div>${card('🎯 ' + t('daily_challenge'), dcBody)}${camp}</div><div>${me}${tools}</div></div>`;
   },
 

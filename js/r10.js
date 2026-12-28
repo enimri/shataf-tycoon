@@ -26,6 +26,10 @@
     wn3_4: ["🌅 A new sky: blue at noon, golden at sunset, with sunbeams and city windows that switch on and off", "🌅 سما جديدة: زرقا الظهر وذهبية وقت الغروب، مع أشعة شمس وشبابيك بتضوي وبتطفي"],
     wn3_5: ["💡 Calmer night lights, and signs that are easy to read after dark", "💡 أضواء ليل أهدى، ولوحات سهلة القراءة بالعتمة"],
     wn3_6: ["⚙️ Reflections, light beams and motion blur each have a switch in Settings", "⚙️ الانعكاسات وأشعة الضوء وضبابية الحركة، كل وحدة إلها زر بالإعدادات"],
+    wn4_1: ["👀 See the shop through your own eyes: press the POV button and walk around in first person", "👀 شوف المحل بعيونك: اكبس زر POV وتمشّى من منظور الشخص الأول"],
+    wn4_2: ["📱 A phone in your hand shows your money, the time and everything that needs you. Press Q or tap it", "📱 موبايل بإيدك بيعرض مصرياتك والوقت وكل شي محتاجك. اكبس Q أو المسه"],
+    wn4_3: ["🔔 Notifications for Grandpa's stories, missing materials money, full factories and empty shelves", "🔔 إشعارات لقصص جدّو، ونقص مصاري المواد، والمصانع المليانة، والرفوف الفاضية"],
+    wn4_4: ["🚶 Walking feels better: left and right are correct, and nothing covers the buttons on phones", "🚶 المشي صار أحسن: اليمين والشمال مزبوطين، وما في شي بيغطي الأزرار على الموبايل"],
     gp_snap: ['D-pad ▲▼ jumps between the buttons of the open window', 'الأسهم ▲▼ بتنقلك بين أزرار النافذة المفتوحة'],
     tf_mode: ['🔤 Suggest translation fixes', '🔤 اقترح تصحيح للترجمة'],
     tf_mode_d: ['Turn on, then click any text in the game to suggest a better translation.', 'شغّلها، وبعدين اضغط على أي نص باللعبة لتقترح ترجمة أحسن.'],
@@ -79,7 +83,7 @@
     wkc_bad: ['That code is from another week, or it is broken.', 'هالكود من أسبوع تاني، أو خربان.'],
     wkc_open: ['📅 Score code', '📅 كود النتيجة'],
   });
-  window.WN_ITEMS = ['wn3_1', 'wn3_2', 'wn3_3', 'wn3_4', 'wn3_5', 'wn3_6'];
+  window.WN_ITEMS = ['wn4_1', 'wn4_2', 'wn4_3', 'wn4_4'];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
   const r10 = () => (S.r10 ||= {});

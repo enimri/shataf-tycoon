@@ -212,7 +212,7 @@ function initExtrasWorld(){
       if(keys.ArrowRight) P.yaw -= 2.2 * dt;
       const sp = (keys.ShiftLeft || keys.ShiftRight ? 9 : 5) * dt;
       const fx = Math.sin(P.yaw), fz = Math.cos(P.yaw), rx = -fz, rz = fx;
-      let mx = (fx * f - rx * s) * sp, mz = (fz * f - rz * s) * sp;
+      let mx = (fx * f + rx * s) * sp, mz = (fz * f + rz * s) * sp;
       P.walking = f !== 0 || s !== 0;
       if(P.walking){
         if(walkable(P.x + mx, P.z + mz)){ P.x += mx; P.z += mz; }
