@@ -1,6 +1,6 @@
 // ============================================================
 //  LOOK — one art style for the 3D city
-//  Filmic tone mapping, a warmer sun with deeper shadows, a gradient sky,
+//  ACES filmic tone mapping, a warmer sun with deeper shadows (the sky is in js/cinema.js),
 //  a sand-and-terracotta skyline, and a soft glow on lights at night.
 //  Runs once after the world is built; touches only how things are drawn.
 // ============================================================
@@ -51,28 +51,6 @@
       A.scene.add(trim);
     });
 
-    // ---------- gradient sky dome (follows the existing day/night colours) ----------
-    const sky = new T.Mesh(new T.SphereGeometry(420, 32, 16), new T.ShaderMaterial({
-      side: T.BackSide, depthWrite: false, fog: false, toneMapped: false,
-      uniforms: {top: {value: new T.Color()}, mid: {value: new T.Color()}, bot: {value: new T.Color()}},
-      vertexShader: 'varying vec3 vP; void main(){ vP = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.); }',
-      fragmentShader: `uniform vec3 top; uniform vec3 mid; uniform vec3 bot; varying vec3 vP;
-        void main(){ float h = normalize(vP - cameraPosition).y;
-          vec3 c = h > 0. ? mix(mid, top, pow(smoothstep(0., .6, h), .8)) : mix(mid, bot, smoothstep(0., -.2, h));
-          gl_FragColor = vec4(c, 1.);
-          #include <colorspace_fragment>
-        }`,
-    }));
-    sky.renderOrder = -10; sky.frustumCulled = false; A.scene.add(sky);
-    const deepBlue = new T.Color(0x2f6fd6);
-    W3.hooks.push(() => {
-      sky.position.copy(A.camera.position);
-      const u = sky.material.uniforms, day = 1 - A.darkness(S.hour);
-      u.mid.value.copy(A.scene.fog.color);
-      u.top.value.copy(A.scene.background).lerp(deepBlue, .35 * day);
-      u.bot.value.copy(A.scene.fog.color).multiplyScalar(.9);
-    });
-
     // big unlit picture panels (the billboard, posters) are pure white-ish at full
     // brightness; at night the glow turns them into a white blur, so dim them after dark
     const panels = [];
@@ -82,7 +60,12 @@
         const p = o.geometry.parameters; if(p.width * p.height >= 12) panels.push(m);
       }
     });
-    W3.hooks.push(() => { const k = 1 - .38 * A.darkness(S.hour); panels.forEach(m => m.color.setScalar(k)); });
+    // drawn through the HDR pipeline, signs need a little emission to stay as white as they were painted
+    W3.hooks.push(() => {
+      const dk = A.darkness(S.hour), lift = glow && glow.used ? 1.5 - .5 * dk : 1, k = lift * (1 - .38 * dk);
+      for(const m of W3.labelMats) m.color.setScalar(lift * (1 - dk * (.05 + .6 * (m.userData.white || 0))));
+      panels.forEach(m => m.color.setScalar(k));
+    });
 
     // force every material to pick up the new tone mapping
     A.scene.traverse(o => { if(o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.needsUpdate = true; }); });
@@ -91,18 +74,23 @@
   }
 
   // ---------- glow (bloom) — loaded only when switched on ----------
-  let glow = null;
+  let glow = null, busy = false, glowCapped = false;
   async function setupGlow(A){
-    if(!glowWanted() || glow) return;
+    if(glow || busy || !(glowWanted() || (W3.cinema && W3.cinema.active()))) return;
+    busy = true;
     const T = A.THREE, R = A.renderer;
     try{
-      const [{EffectComposer}, {RenderPass}, {UnrealBloomPass}, {OutputPass}] = await Promise.all(
-        ['postprocessing/EffectComposer.js', 'postprocessing/RenderPass.js', 'postprocessing/UnrealBloomPass.js', 'postprocessing/OutputPass.js']
+      const [{EffectComposer}, {RenderPass}, {Pass, FullScreenQuad}, {UnrealBloomPass}, {OutputPass}] = await Promise.all(
+        ['postprocessing/EffectComposer.js', 'postprocessing/RenderPass.js', 'postprocessing/Pass.js', 'postprocessing/UnrealBloomPass.js', 'postprocessing/OutputPass.js']
           .map(p => import('three/addons/' + p)));
       const size = R.getSize(new T.Vector2());
       const comp = new EffectComposer(R); comp.setPixelRatio(R.getPixelRatio()); comp.setSize(size.x, size.y);
-      comp.addPass(new RenderPass(A.scene, A.camera));
+      comp.addPass(W3.cinema ? W3.cinema.makeScenePass(A, Pass, FullScreenQuad) : new RenderPass(A.scene, A.camera));
       const bloom = new UnrealBloomPass(new T.Vector2(size.x, size.y), .5, .5, .9); comp.addPass(bloom);
+      // no single light may flood the picture: whatever feeds the glow is capped at the same brightness
+      const hp = bloom.materialHighPassFilter;
+      hp.fragmentShader = hp.fragmentShader.replace('gl_FragColor = mix( outputColor, texel, alpha );', 'texel.rgb *= min( 1.0, 1.5 / max( v, 0.0001 ) ); gl_FragColor = mix( outputColor, texel, alpha );');
+      glowCapped = hp.fragmentShader.includes('1.5 / max');
       // the blur doesn't need full resolution: half size looks the same and costs a quarter
       const bloomSize = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => bloomSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
       comp.addPass(new OutputPass());
@@ -110,16 +98,21 @@
       // the world calls renderer.render(); route that through the composer
       const raw = R.render.bind(R); let inner = false;
       R.render = (s, c) => {
-        // by day the glow is barely visible: skip the extra passes entirely
-        if(inner || !glow || !glow.on || !glow.night) return raw(s, c);
+        // by day the glow is barely visible: without other effects, skip the extra passes. Other scenes (reflections) never use them
+        const cin = W3.cinema && W3.cinema.active();
+        if(s !== A.scene || inner || !glow || !((glow.on && glow.night) || cin)){ if(s === A.scene && glow && !inner) glow.used = false; return raw(s, c); }
+        glow.used = true; bloom.enabled = glow.on && glow.night;
         inner = true; try{ comp.render(); } finally{ inner = false; }
       };
       addEventListener('resize', () => { const v = R.getSize(new T.Vector2()); comp.setPixelRatio(R.getPixelRatio()); comp.setSize(v.x, v.y); });
       // faint by day, stronger at night
-      W3.hooks.push(() => { const dk = A.darkness(S.hour); glow.night = dk > .15; bloom.strength = .5 * dk + .1; bloom.threshold = 1 - .15 * dk; });
-      glow = {on: true, night: false, comp, bloom};
+      W3.hooks.push(() => { const dk = A.darkness(S.hour); glow.night = dk > .15; bloom.strength = .36 * dk + .1; bloom.threshold = 1 - .15 * dk; });
+      if(!glowCapped) console.warn('glow cap not applied');
+      glow = {on: glowWanted(), night: false, used: false, comp, bloom};
     }catch(e){ console.warn('glow unavailable', e); }
+    busy = false;
   }
+  W3.wakeGlow = () => { if(W3.api) setupGlow(W3.api); };
   window.setGlow = on => {
     localStorage.setItem(GFX_KEY, on ? '1' : '0');
     if(glow) glow.on = on; else if(on && W3.api) setupGlow(W3.api);
@@ -140,6 +133,7 @@
       slow = fps < 42 ? slow + 1 : 0;
       if(slow < 2) return;           // 4 seconds in a row
       slow = 0;
+      const cut = W3.cinema && W3.cinema.stepDown(); if(cut){ console.info('perf: ' + cut + ' off (' + fps.toFixed(0) + ' fps)'); return; }
       if(step === 0 && glow && glow.on){ step = 1; glow.on = false; console.info('perf: glow off (' + fps.toFixed(0) + ' fps)'); return; }
       const pr = R.getPixelRatio();
       if(pr > 1){ step = 2; R.setPixelRatio(Math.max(1, pr - .5)); dispatchEvent(new Event('resize')); console.info('perf: pixel ratio ' + R.getPixelRatio()); }

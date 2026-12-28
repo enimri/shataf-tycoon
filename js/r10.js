@@ -20,6 +20,12 @@
     wn2_6: ['🎄 Holidays: Ramadan iftar rush, Bayram sweets and a Christmas market on your street', '🎄 مناسبات: زحمة الإفطار برمضان، حلو العيد، وسوق الميلاد بشارعك'],
     wn2_7: ['📅 This week\'s city: everyone plays the same city — share your score code', '📅 مدينة الأسبوع: الكل بيلعب نفس المدينة — شارك كود نتيجتك'],
     wn2_8: ['♿ Screen reader support, and 🎮 D-pad ▲▼ jumps between buttons with bigger buttons on a controller', '♿ دعم قارئ الشاشة، و🎮 الأسهم ▲▼ بتنقل بين الأزرار وأزرار أكبر مع يد التحكم'],
+    wn3_1: ["🚶 People move like real people: bending knees and elbows, smooth shapes, and workers who reach over the belt", "🚶 الناس بيتحركوا متل الناس الحقيقيين: ركب وكواع بتنتني، وأشكال ناعمة، وعمال بيمدوا إيديهم فوق السير"],
+    wn3_2: ["🧥 People dress for the weather: raincoats, puffer jackets, summer clothes and sandstorm wraps. Rain, snow and sand stay outside", "🧥 الناس بيلبسوا حسب الطقس: معاطف مطر، جاكيتات شتوية، أواعي صيف، ولفحات للعاصفة الرملية. والمطر والثلج والرمل بيضلوا برا"],
+    wn3_3: ["🪞 Wet streets, floors, glass and metal reflect your city", "🪞 الشوارع المبلولة والأرضيات والزجاج والمعدن بيعكسوا مدينتك"],
+    wn3_4: ["🌅 A new sky: blue at noon, golden at sunset, with sunbeams and city windows that switch on and off", "🌅 سما جديدة: زرقا الظهر وذهبية وقت الغروب، مع أشعة شمس وشبابيك بتضوي وبتطفي"],
+    wn3_5: ["💡 Calmer night lights, and signs that are easy to read after dark", "💡 أضواء ليل أهدى، ولوحات سهلة القراءة بالعتمة"],
+    wn3_6: ["⚙️ Reflections, light beams and motion blur each have a switch in Settings", "⚙️ الانعكاسات وأشعة الضوء وضبابية الحركة، كل وحدة إلها زر بالإعدادات"],
     gp_snap: ['D-pad ▲▼ jumps between the buttons of the open window', 'الأسهم ▲▼ بتنقلك بين أزرار النافذة المفتوحة'],
     tf_mode: ['🔤 Suggest translation fixes', '🔤 اقترح تصحيح للترجمة'],
     tf_mode_d: ['Turn on, then click any text in the game to suggest a better translation.', 'شغّلها، وبعدين اضغط على أي نص باللعبة لتقترح ترجمة أحسن.'],
@@ -73,7 +79,7 @@
     wkc_bad: ['That code is from another week, or it is broken.', 'هالكود من أسبوع تاني، أو خربان.'],
     wkc_open: ['📅 Score code', '📅 كود النتيجة'],
   });
-  window.WN_ITEMS = ['wn2_1', 'wn2_2', 'wn2_3', 'wn2_4', 'wn2_5', 'wn2_6', 'wn2_7', 'wn2_8'];
+  window.WN_ITEMS = ['wn3_1', 'wn3_2', 'wn3_3', 'wn3_4', 'wn3_5', 'wn3_6'];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
   const r10 = () => (S.r10 ||= {});
@@ -447,8 +453,8 @@
     const dk = A.darkness(S.hour);
     const x = xmasOn(), f = iftarOn(), sw = eidOn() && !!r10().sweets;
     xmasG.visible = x; iftarG.visible = f; sweetsG.visible = sw && !x;
-    if(x) xmasMats.forEach((m, i) => m.emissiveIntensity = .4 + 2 * dk * (.6 + .4 * Math.sin(tnow * 2.5 + i)));
-    if(f) lantMats.forEach((m, i) => m.emissiveIntensity = .25 + 2.4 * dk * (.8 + .2 * Math.sin(tnow * 1.5 + i)));
+    if(x) xmasMats.forEach((m, i) => m.emissiveIntensity = .4 + .8 * dk * (.6 + .4 * Math.sin(tnow * 2.5 + i)));
+    if(f) lantMats.forEach((m, i) => m.emissiveIntensity = .25 + 1 * dk * (.8 + .2 * Math.sin(tnow * 1.5 + i)));
     if(signLang !== S.lang){
       signLang = S.lang;
       [xmasG, sweetsG].forEach((g, gi) => g.children.forEach(c => { const s = c.userData && c.userData.sign; if(s){ const txt = gi ? t('hd_sweets_sign') : t('hd_xmas_sign'); s.set(txt + S.lang, (cx, cw, ch) => { cx.fillStyle = gi ? '#ad1457' : '#1b5e20'; cx.fillRect(0, 0, cw, ch); cx.strokeStyle = '#ffd54f'; cx.lineWidth = 6; cx.strokeRect(6, 6, cw - 12, ch - 12); cx.fillStyle = '#ffd54f'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; let fs = 60; cx.font = `bold ${fs}px system-ui`; while(cx.measureText(txt).width > cw - 40 && fs > 20){ fs -= 4; cx.font = `bold ${fs}px system-ui`; } cx.fillText(txt, cw / 2, ch / 2 + 2); }); } }));

@@ -214,7 +214,7 @@
       const h = S.hour, open = h >= 17 || h < 2, dk = A.darkness(h), lang = S.lang;
       sign.set('cafe' + lang, (x, w, hh) => A.textFill(x, w, hh, '☕ ' + t('cl_cafe'), 'bold 54px system-ui', '#fff8e1', '#4e342e'));
       tables.forEach((tb, i) => tb.guests.forEach((g, j) => { g.visible = open && (i + j + S.day) % 4 !== 0; if(g.visible) A.animatePerson({walking: false, phase: tnow * 2 + i + j}, g, {}); }));
-      bulbs.forEach((b, i) => { b.visible = open; b.material.color.setScalar(1); b.scale.setScalar(1 + .15 * Math.sin(tnow * 3 + i)); });
+      bulbs.forEach((b, i) => { b.visible = open; b.scale.setScalar(1 + .15 * Math.sin(tnow * 3 + i)); });
       glow.intensity = open ? .4 + 1.8 * dk : 0;
     });
 

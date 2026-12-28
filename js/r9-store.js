@@ -157,8 +157,8 @@
   }
   function tick(dt, tnow){
     const dk = A.darkness(S.hour);
-    if(neon.visible) neon.userData.mat.emissiveIntensity = .25 + 2.2 * dk * (.92 + .08 * Math.sin(tnow * 9));
-    if(display.visible){ display.userData.star.rotation.y = tnow * .8; display.userData.lamp.intensity = 1.2 + 5 * dk; display.userData.halo.material.opacity = .12 + .35 * dk; }
+    if(neon.visible) neon.userData.mat.emissiveIntensity = .25 + 1.2 * dk * (.92 + .08 * Math.sin(tnow * 9));
+    if(display.visible){ display.userData.star.rotation.y = tnow * .8; display.userData.lamp.intensity = 1.2 + 1.8 * dk; display.userData.halo.material.opacity = .1 + .06 * dk; }
     if(upstairs.visible) upstairs.userData.winMat.emissiveIntensity = .9 * dk;
     if(S.lang !== lastLang){ lastLang = S.lang;
       plaque.set('p' + S.lang, (x, w, h) => { x.fillStyle = '#b08d57'; x.fillRect(0, 0, w, h); x.strokeStyle = '#5d4037'; x.lineWidth = 8; x.strokeRect(4, 4, w - 8, h - 8); A.textFill(x, w, h, t('sf_est'), 'bold 34px Georgia, serif', '#3e2723'); });

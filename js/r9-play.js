@@ -190,7 +190,7 @@
     for(let x = -62; x < 50; x += 6){
       for(let i = 0; i <= 12; i++){
         const f = i / 12, bx = x + f * 6, by = 5.6 - Math.sin(f * Math.PI) * .7;
-        const b = new THREE.Mesh(geo, mats[(i + Math.round(x)) % mats.length]); b.position.set(bx, by, 5.5); lights.add(b);
+        const b = new THREE.Mesh(geo, mats[(i + x + 65) % mats.length]); b.position.set(bx, by, 5.5); lights.add(b);
       }
     }
     lights.visible = false;
@@ -199,7 +199,7 @@
   function tick3d(dt, tnow){
     const winter = season() === 'winter';
     lights.visible = winter;
-    if(winter){ const dk = A.darkness(S.hour); lights.userData.mats.forEach((m, i) => m.emissiveIntensity = .3 + 2.2 * dk * (.6 + .4 * Math.sin(tnow * 3 + i * 1.3))); }
+    if(winter){ const dk = A.darkness(S.hour); lights.userData.mats.forEach((m, i) => m.emissiveIntensity = .3 + .8 * dk * (.6 + .4 * Math.sin(tnow * 3 + i * 1.3))); }
     const snowing = !!S.snow && weather() === 'rain';
     snow.visible = snowing;
     if(snowing){
@@ -207,7 +207,7 @@
       const p = snow.geometry.attributes.position.array, sp = snow.userData.spd;
       for(let i = 0; i < sp.length; i++){
         p[i * 3 + 1] -= sp[i] * dt * 2.2; p[i * 3] += Math.sin(tnow + i) * dt * .3;
-        if(p[i * 3 + 1] < 0) p[i * 3 + 1] = 26;
+        if(p[i * 3 + 1] < Roofs.at(p[i * 3], p[i * 3 + 2])) p[i * 3 + 1] = 26;
       }
       snow.geometry.attributes.position.needsUpdate = true;
     }
