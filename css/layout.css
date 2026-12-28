@@ -20,7 +20,10 @@ body.fs header .stat{padding:3px 10px}
 #alerts::-webkit-scrollbar{display:none}
 #alerts>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 #alerts>div:empty{display:none}
-#alerts>div>*{box-shadow:0 3px 10px rgba(0,0,0,.35)}
+/* the column scrolls, so it clips: padding leaves room for the shadows, the margin keeps the chips where they were */
+#alerts{padding:10px;margin:-10px;box-sizing:content-box;pointer-events:none}
+#alerts .chip{pointer-events:auto;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#alerts .chip:not(.ev):not(.bad){background:rgba(22,42,82,.78)}
 
 /* ---------- floating bits inside the world ---------- */
 body.fs #camBtns{top:calc(var(--hudH) + var(--gap));inset-inline-end:12px;max-width:60vw;transition:inset-inline-end .28s}
